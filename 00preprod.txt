@@ -1,14 +1,6 @@
-location /deploy-inbox/ {
+nginx -t && nginx -s reload
 
-           alias /nginx/deploy-inbox/;
-           dav_methods PUT;
-           create_full_put_path on;
-           dav_access user:rw group:r;
-           client_max_body_size 200m;
-
-           # only the deploy runner, only PUT, with credentials
-           auth_basic           "deploy";
-           auth_basic_user_file /nginx/server/conf/deploy.htpasswd;
-
-           limit_except PUT { deny all; }
-        }
+echo ping > ping.txt
+curl -s -o /dev/null -w "%{http_code}\n" \
+     --cacert ca.pem -u deployuser:'YourPasswordHere' \
+     -T ping.txt https://<nginx-host>:<port>/deploy-inbox/ping.txt
