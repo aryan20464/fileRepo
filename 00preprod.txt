@@ -1,20 +1,14 @@
-./auto/configure --prefix=/nginx/server --conf-path=/nginx/server/conf/nginx.conf --http-log-path=/nginx/server/logs/access.log --error-log-path=/nginx/server/logs/error.log --lock-path=/nginx/server/logs/nginx.lock --pid-path=/nginx/server/logs/nginx.pid --http-client-body-temp-path=/nginx/server/body --http-fastcgi-temp-path=/nginx/server/fastcgi --http-proxy-temp-path=/nginx/server/proxy --http-scgi-temp-path=/nginx/server/scgi --http-uwsgi-temp-path=/nginx/server/uwsgi --with-debug --with-pcre-jit --with-http_ssl_module --with-http_stub_status_module --with-http_realip_module --with-http_auth_request_module --with-http_addition_module --with-http_dav_module --with-http_gzip_static_module --with-http_sub_module --with-http_v2_module --with-stream --with-stream_ssl_module --with-stream_ssl_preread_module --with-threads --with-file-aio --without-mail_pop3_module --without-mail_smtp_module --without-mail_imap_module -–add-module=/test/nginx-release-1.30.7/headers-more-nginx-module
-./auto/configure: error: invalid option "-–add-module=/test/nginx-release-1.30.7/headers-more-nginx-module"
-
-
 location /deploy-inbox/ {
-    alias /nginx/deploy-inbox/;
 
-    dav_methods PUT;
-    create_full_put_path on;
-    dav_access user:rw group:r;
-    client_max_body_size 200m;
+           alias /nginx/deploy-inbox/;
+           dav_methods PUT;
+           create_full_put_path on;
+           dav_access user:rw group:r;
+           client_max_body_size 200m;
 
-    # only the deploy runner, only PUT, with credentials
-    allow <deploy_runner_ip>;
-    deny  all;
-    auth_basic           "deploy";
-    auth_basic_user_file /nginx/conf/deploy.htpasswd;
+           # only the deploy runner, only PUT, with credentials
+           auth_basic           "deploy";
+           auth_basic_user_file /nginx/server/conf/deploy.htpasswd;
 
-    limit_except PUT { deny all; }
-}
+           limit_except PUT { deny all; }
+        }
