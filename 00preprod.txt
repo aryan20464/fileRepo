@@ -1,6 +1,24 @@
-nginx -t && nginx -s reload
+Using effective pull policy of [if-not-present] for container artifactory.jfrog.sbi:443/dso-docker-base-images/ubi9/ubi9-podman-git-python-helm-jinja:1.0
+Using docker image sha256:d3a2b91243bcd01d966622ab10952f1067ad2bdadf8a68ee377a9062a94279a4 for artifactory.jfrog.sbi:443/dso-docker-base-images/ubi9/ubi9-podman-git-python-helm-jinja:1.0 with digest artifactory.jfrog.sbi:443/dso-docker-base-images/ubi9/ubi9-podman-git-python-helm-jinja@sha256:caf49986892a1772f6e55d3e0b30ef6ca93f25efc965550d81e477fcf6421a74 ...
+$ CA_OPT=""; if [ -n "${NGINX_PREPROD_CA_CERT:-}" ]; then CA_OPT="--cacert $NGINX_PREPROD_CA_CERT"; fi
+$ echo ping > ping.txt
+$ curl -s -o /dev/null -w "%{http_code}\n" --cacert $CA_OPT -u ${NGINX_USER}:'${NGINX_PASSWD}' -T ping.txt ${DEPLOY_HOST}/deploy-inbox/
+000
+000
+Cleaning up project directory and file based variables
+00:01
+ERROR: Job failed: exit code 77
 
-echo ping > ping.txt
-curl -s -o /dev/null -w "%{http_code}\n" \
-     --cacert ca.pem -u deployuser:'YourPasswordHere' \
-     -T ping.txt https://<nginx-host>:<port>/deploy-inbox/ping.txt
+.nginx_curl:
+  before_script:
+    - CA_OPT=""; if [ -n "${NGINX_PREPROD_CA_CERT:-}" ]; then CA_OPT="--cacert $NGINX_PREPROD_CA_CERT"; fi
+
+deploy_app:
+  extends: .nginx_curl
+  stage: deploy
+  image: $DEPLOY_IMAGE
+  tags:
+    - deploy_runner
+  script:
+    - echo ping > ping.txt
+    - curl -s -o /dev/null -w "%{http_code}\n" --cacert $CA_OPT -u ${NGINX_USER}:'${NGINX_PASSWD}' -T ping.txt ${DEPLOY_HOST}/deploy-inbox/
