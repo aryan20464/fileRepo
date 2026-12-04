@@ -1,25 +1,11 @@
-====================
-$ node -v
-v22.22.2
-$ npm -v
-10.9.7
-$ npm config set strict-ssl false
-$ pwd
-/builds/it-tss/irm/frontend/rfm-ui
-$ ls -lrth
-total 564K
--rw-rw-rw- 1 root root 1.1K Dec  3 12:02 README.md
--rw-rw-rw- 1 root root 1015 Dec  3 12:02 karma.conf.js
--rw-rw-rw- 1 root root 6.1K Dec  3 12:02 angular.json
--rw-rw-rw- 1 root root 521K Dec  3 12:02 package-lock.json
--rw-rw-rw- 1 root root 2.3K Dec  3 12:02 package.json
--rw-rw-rw- 1 root root  618 Dec  3 12:02 tsconfig.json
--rw-rw-rw- 1 root root  402 Dec  3 12:02 tsconfig.app.json
-drwxrwxrwx 9 root root 4.0K Dec  3 12:02 src
--rw-rw-rw- 1 root root 3.2K Dec  3 12:02 tslint.json
--rw-rw-rw- 1 root root  333 Dec  3 12:02 tsconfig.spec.json
-$ npm install --legacy-peer-deps --no-audit --no-fund --prefer-offline --fetch-retries=0
-npm error Exit handler never called!
-npm error This is an error with npm itself. Please report this error at:
-npm error   <https://github.com/npm/cli/issues>
-npm error A complete log of this run can be found in: /opt/app-root/src/.npm/_logs/2026-12-03T12_02_55_976Z-debug-0.log
+  script:
+    - cd "$ANGULAR_DIR"
+    - node -v && npm -v
+    - grep -E '"@angular/(core|cli)"|"node-sass"|"sass"' package.json
+    - npm config set registry "$NPM_REGISTRY"
+    - npm config set cafile "$ARTIFACTORY_CERT"
+    - npm config get registry
+    - curl -sS -o /dev/null -w "registry HTTP %{http_code}\n" --cacert "$ARTIFACTORY_CERT" "$NPM_REGISTRY" || true
+    - |
+      npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000 --loglevel=verbose \
+        || { echo "=== npm debug log ==="; tail -n 80 /opt/app-root/src/.npm/_logs/*-debug-0.log; exit 1; }
