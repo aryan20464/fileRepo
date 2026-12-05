@@ -4,3 +4,5 @@ Id	Created	Last Updated
 470037	Thu Aug 20	Sep 15, 2026
 461702	Fri Aug 28	Oct 8, 2026
 458301	Thu Aug 20 	Sep 19, 2026
+
+=~ /^(main|develop|staging|release\/.*)$/
