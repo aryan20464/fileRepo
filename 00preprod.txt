@@ -1,11 +1,6 @@
-  script:
-    - cd "$ANGULAR_DIR"
-    - node -v && npm -v
-    - grep -E '"@angular/(core|cli)"|"node-sass"|"sass"' package.json
-    - npm config set registry "$NPM_REGISTRY"
-    - npm config set cafile "$ARTIFACTORY_CERT"
-    - npm config get registry
-    - curl -sS -o /dev/null -w "registry HTTP %{http_code}\n" --cacert "$ARTIFACTORY_CERT" "$NPM_REGISTRY" || true
-    - |
-      npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000 --loglevel=verbose \
-        || { echo "=== npm debug log ==="; tail -n 80 /opt/app-root/src/.npm/_logs/*-debug-0.log; exit 1; }
+Id	    Created	    Last Updated
+472271	Thu Sep 24	Oct 27, 2026
+471063	Tue Sep 22	Oct 28, 2026
+470037	Thu Aug 20	Sep 15, 2026
+461702	Fri Aug 28	Oct 8, 2026
+458301	Thu Aug 20 	Sep 19, 2026
