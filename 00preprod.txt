@@ -1,8 +1,47 @@
-Id	Created	Last Updated
-472271	Thu Sep 24	Oct 27, 2026
-471063	Tue Sep 22	Oct 28, 2026
-470037	Thu Aug 20	Sep 15, 2026
-461702	Fri Aug 28	Oct 8, 2026
-458301	Thu Aug 20 	Sep 19, 2026
-
-=~ /^(main|develop|staging|release\/.*)$/
+apiVersion: v1
+data:
+  nginx.conf: "pid        /tmp/nginx.pid;\r\nworker_processes  1;\r\n\r\nevents {
+    \r\n    worker_connections  1024; \r\n    }\r\n\r\nhttp {\r\n    map $http_x_forwarded_proto
+    $real_proto {\r\n        default $http_x_forwarded_proto;\r\n        ''      $scheme;\r\n
+    \   }\r\n\r\n    include       mime.types;\r\n    default_type  application/octet-stream;\r\n\r\n
+    \   log_format  main  '$remote_addr - $remote_user [$time_local] \"$request\"
+    '\r\n                      '$status $body_bytes_sent \"$http_referer\" '\r\n                      '\"$http_user_agent\"
+    \"$http_x_forwarded_for\"';\r\n\r\n    access_log  /var/log/nginx/access.log  main;\r\n
+    \   error_log   /var/log/nginx/error.log   debug;\r\n\r\n    sendfile        on;\r\n
+    \   keepalive_timeout  180;\r\n\r\n    server {\r\n        listen       4200 ssl;\r\n
+    \       listen  [::]:4200 ssl;\r\n        server_name  _;\r\n\t\tabsolute_redirect
+    off;\r\n        server_tokens off;\r\n        client_max_body_size 50M;\r\n\r\n
+    \       ssl_certificate           /etc/nginx/tls/tls.crt;\r\n        ssl_certificate_key
+    \      /etc/nginx/tls/tls.key;\r\n        ssl_protocols             TLSv1.2 TLSv1.3;\r\n
+    \       ssl_ciphers               ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384;\r\n
+    \       ssl_prefer_server_ciphers on;\r\n        ssl_session_cache         shared:SSL:10m;\r\n
+    \       ssl_session_timeout       10m;\r\n        ssl_session_tickets       off;\r\n\r\n
+    \       location / {\r\n            root   /usr/share/nginx/html;\r\n            index
+    \ index.html index.htm;\r\n            try_files $uri $uri/ /index.html;\r\n        }\r\n\r\n
+    \       error_page   500 502 503 504  /50x.html;\r\n        location = /50x.html
+    \r\n        { \r\n            root /usr/share/nginx/html; \r\n        }\r\n\r\n
+    \       location /rateengine-ui/ {\r\n            alias /usr/share/nginx/html/rateengine-ui/browser/;\r\n
+    \           try_files $uri$args $uri$args/ /rateengine-ui/index.html;\r\n        }\r\n\r\n
+    \       location /middlewareRateEngine {\r\n            proxy_set_header Host
+    \              $http_host;\r\n            proxy_set_header X-Real-IP          $remote_addr;\r\n
+    \           proxy_set_header X-Forwarded-For    $proxy_add_x_forwarded_for;\r\n
+    \           proxy_set_header X-Forwarded-Proto  $real_proto;\r\n            proxy_set_header
+    X-Forwarded-Host   $http_x_forwarded_host;\r\n            proxy_set_header X-Forwarded-Port
+    \  $http_x_forwarded_port;\r\n            proxy_http_version 1.1;\r\n            proxy_set_header
+    Upgrade $http_upgrade;\r\n            proxy_set_header Connection \"upgrade\";\r\n
+    \           proxy_pass http://rate-engine-service:8085/rate-engine;\r\n        }\r\n\r\n
+    \       location /grafana/ {\r\n            proxy_set_header Host               $http_host;\r\n
+    \           proxy_set_header X-Real-IP          $remote_addr;\r\n            proxy_set_header
+    X-Forwarded-For    $proxy_add_x_forwarded_for;\r\n            proxy_set_header
+    X-Forwarded-Proto  $real_proto;\r\n            proxy_set_header X-Forwarded-Host
+    \  $http_x_forwarded_host;\r\n            proxy_set_header X-Forwarded-Port   $http_x_forwarded_port;\r\n
+    \           proxy_http_version 1.1;\r\n            proxy_set_header Upgrade $http_upgrade;\r\n
+    \           proxy_set_header Connection \"upgrade\";\r\n            proxy_pass
+    http://grafana:3000;\r\n        }\r\n    \r\n    }\r\n}"
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-09-29T08:55:46Z"
+  name: rateengine-ui-nginx
+  namespace: engine
+  resourceVersion: "8331550"
+  uid: dab2502e-7003-4a55-a26f-e9300976d1bf
