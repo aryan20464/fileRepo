@@ -1,93 +1,19 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: rateengine-ui-nginx
-  namespace: engine
-data:
-  nginx.conf: |
-    pid /tmp/nginx.pid;
-    worker_processes 1;
-
-    events {
-      worker_connections 1024;
-    }
-
-    http {
-      map $http_x_forwarded_proto $real_proto {
-        default $http_x_forwarded_proto;
-        '' $scheme;
-      }
-
-      include mime.types;
-      default_type application/octet-stream;
-
-      log_format main '$remote_addr - $remote_user [$time_local] "$request" '
-                      '$status $body_bytes_sent "$http_referer" '
-                      '"$http_user_agent" "$http_x_forwarded_for"';
-
-      access_log /var/log/nginx/access.log main;
-      error_log /var/log/nginx/error.log debug;
-
-      sendfile on;
-      keepalive_timeout 180;
-
-      server {
-        listen 4200 ssl;
-        listen [::]:4200 ssl;
-        server_name _;
-        absolute_redirect off;
-        server_tokens off;
-        client_max_body_size 50M;
-
-        ssl_certificate /etc/nginx/tls/tls.crt;
-        ssl_certificate_key /etc/nginx/tls/tls.key;
-        ssl_protocols TLSv1.2 TLSv1.3;
-        ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384;
-        ssl_prefer_server_ciphers on;
-        ssl_session_cache shared:SSL:10m;
-        ssl_session_timeout 10m;
-        ssl_session_tickets off;
-
-        location / {
-          root /usr/share/nginx/html;
-          index index.html index.htm;
-          try_files $uri $uri/ /index.html;
-        }
-
-        error_page 500 502 503 504 /50x.html;
-        location = /50x.html {
-          root /usr/share/nginx/html;
-        }
-
-        location /rateengine-ui/ {
-          alias /usr/share/nginx/html/rateengine-ui/browser/;
-          try_files $uri$args $uri$args/ /rateengine-ui/index.html;
-        }
-
-        location /middlewareRateEngine {
-          proxy_set_header Host $http_host;
-          proxy_set_header X-Real-IP $remote_addr;
-          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-          proxy_set_header X-Forwarded-Proto $real_proto;
-          proxy_set_header X-Forwarded-Host $http_x_forwarded_host;
-          proxy_set_header X-Forwarded-Port $http_x_forwarded_port;
-          proxy_http_version 1.1;
-          proxy_set_header Upgrade $http_upgrade;
-          proxy_set_header Connection "upgrade";
-          proxy_pass http://rate-engine-service:8085/rate-engine;
-        }
-
-        location /grafana/ {
-          proxy_set_header Host $http_host;
-          proxy_set_header X-Real-IP $remote_addr;
-          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-          proxy_set_header X-Forwarded-Proto $real_proto;
-          proxy_set_header X-Forwarded-Host $http_x_forwarded_host;
-          proxy_set_header X-Forwarded-Port $http_x_forwarded_port;
-          proxy_http_version 1.1;
-          proxy_set_header Upgrade $http_upgrade;
-          proxy_set_header Connection "upgrade";
-          proxy_pass http://grafana:3000;
-        }
-      }
-    }
+$ npm install --legacy-peer-deps --no-audit --no-fund --prefer-offline --fetch-retries=0
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated critters@0.0.24: Ownership of Critters has moved to the Nuxt team, who will be maintaining the project going forward. If you'd like to keep using Critters, please switch to the actively-maintained fork at https://github.com/danielroe/beasties
+added 1007 packages in 13s
+$ npm run buildpreprod
+> rfm@0.0.0 buildpreprod
+> ng build -c=preprod
+An unhandled exception occurred: Cannot find module 'webpack'
+Require stack:
+- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/build-webpack/src/builders/webpack/index.js
+- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/build-webpack/src/index.js
+- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/build-angular/src/builders/browser/index.js
+- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/architect/node/node-modules-architect-host.js
+See "/tmp/ng-6XKBgx/angular-errors.log" for further details.
+Cleaning up project directory and file based variables
+00:01
+ERROR: Job failed: exit code 127
