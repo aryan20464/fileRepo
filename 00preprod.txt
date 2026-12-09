@@ -1,4 +1,4 @@
-#!/bin/bash
+curl -iv --cacert $CA_OPT https://10.177.128.132:5001 Warning: The file name argument '--cacert' looks like a flag. * Closing connection -1 curl: (3) URL using bad/illegal format or missing URL * Trying 10.177.128.132:5001... % Total % Received % Xferd Average Speed Time Time Time Current Dload Upload Total Spent Left Speed 0 0 0 0 0 0 0 0 --:--:-- --:--:-- --:--:-- 0* Connected to 10.177.128.132 (10.177.128.132) port 5001 (#0) * ALPN, offering h2 * ALPN, offering http/1.1 * error setting certificate file: --cacert 0 0 0 0 0 0 0 0 --:--:-- --:--:-- --:--:-- 0 * Closing connection 0 curl: (77) error setting certificate file: --cacert#!/bin/bash
 set -euo pipefail
 
 BASE=/nginx/nginx_devsecops
