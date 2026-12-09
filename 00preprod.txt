@@ -1,19 +1,60 @@
-$ npm install --legacy-peer-deps --no-audit --no-fund --prefer-offline --fetch-retries=0
-npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
-npm warn deprecated critters@0.0.24: Ownership of Critters has moved to the Nuxt team, who will be maintaining the project going forward. If you'd like to keep using Critters, please switch to the actively-maintained fork at https://github.com/danielroe/beasties
-added 1007 packages in 13s
-$ npm run buildpreprod
-> rfm@0.0.0 buildpreprod
-> ng build -c=preprod
-An unhandled exception occurred: Cannot find module 'webpack'
-Require stack:
-- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/build-webpack/src/builders/webpack/index.js
-- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/build-webpack/src/index.js
-- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/build-angular/src/builders/browser/index.js
-- /builds/it-tss/irm/frontend/rfm-ui/node_modules/@angular-devkit/architect/node/node-modules-architect-host.js
-See "/tmp/ng-6XKBgx/angular-errors.log" for further details.
-Cleaning up project directory and file based variables
-00:01
-ERROR: Job failed: exit code 127
+#!/bin/bash
+set -euo pipefail
+
+BASE=/nginx/nginx_devsecops
+INBOX=$BASE/deploy-inbox
+STAGING=$BASE/staging
+BACKUP_DIR=$BASE/rfm_backups
+LOG=$BASE/logs/deploy.log
+
+WEBROOT=/nginx/server/html
+APP=rfm
+KEEP=5
+
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+
+mkdir -p "$INBOX/processed" "$STAGING" "$BACKUP_DIR" "$BASE/logs"
+
+# only one run at a time
+exec 9>"$BASE/.deploy.lock"
+flock -n 9 || exit 0
+
+# newest tarball that is at least 15 seconds old (upload finished)
+FILE=$(find "$INBOX" -maxdepth 1 -name 'app-*.tar.gz' -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2-)
+[ -n "$FILE" ] || exit 0
+log "Found $FILE"
+
+# integrity check
+if ! tar tzf "$FILE" >/dev/null 2>&1; then
+  log "ERROR: $FILE is corrupt"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+
+# extract into staging, never directly into the web root
+rm -rf "${STAGING:?}/$APP"
+mkdir -p "$STAGING/$APP"
+tar xzf "$FILE" -C "$STAGING/$APP" --no-same-owner
+if [ ! -f "$STAGING/$APP/index.html" ]; then
+  log "ERROR: no index.html in $FILE"; rm -rf "${STAGING:?}/$APP"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+
+# move the live folder to backups (skipped on the very first deploy)
+BK=""
+if [ -d "$WEBROOT/$APP" ]; then
+  BASE_BK="$BACKUP_DIR/${APP}_$(date +%Y%m%d)"
+  BK="$BASE_BK"; n=1
+  while [ -e "$BK" ]; do BK="$BASE_BK-$n"; n=$((n+1)); done
+  mv "$WEBROOT/$APP" "$BK"
+  log "Old build moved to $BK"
+fi
+
+# put the new build live, roll back if that fails
+if ! mv "$STAGING/$APP" "$WEBROOT/$APP"; then
+  log "ERROR: could not place new build"
+  [ -n "$BK" ] && mv "$BK" "$WEBROOT/$APP" && log "Rolled back to previous build"
+  exit 1
+fi
+log "Deployed $FILE to $WEBROOT/$APP"
+
+# housekeeping
+mv "$FILE" "$INBOX/processed/"
+ls -1d "$BACKUP_DIR/${APP}"_* 2>/dev/null | sort -V | head -n -"$KEEP" | xargs -r rm -rf || true
