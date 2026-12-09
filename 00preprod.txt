@@ -1,4 +1,4 @@
-curl -iv --cacert $CA_OPT https://10.177.128.132:5001 Warning: The file name argument '--cacert' looks like a flag. * Closing connection -1 curl: (3) URL using bad/illegal format or missing URL * Trying 10.177.128.132:5001... % Total % Received % Xferd Average Speed Time Time Time Current Dload Upload Total Spent Left Speed 0 0 0 0 0 0 0 0 --:--:-- --:--:-- --:--:-- 0* Connected to 10.177.128.132 (10.177.128.132) port 5001 (#0) * ALPN, offering h2 * ALPN, offering http/1.1 * error setting certificate file: --cacert 0 0 0 0 0 0 0 0 --:--:-- --:--:-- --:--:-- 0 * Closing connection 0 curl: (77) error setting certificate file: --cacert#!/bin/bash
+#!/bin/bash
 set -euo pipefail
 
 BASE=/nginx/nginx_devsecops
@@ -19,23 +19,35 @@ mkdir -p "$INBOX/processed" "$STAGING" "$BACKUP_DIR" "$BASE/logs"
 exec 9>"$BASE/.deploy.lock"
 flock -n 9 || exit 0
 
-# newest tarball that is at least 15 seconds old (upload finished)
-FILE=$(find "$INBOX" -maxdepth 1 -name 'app-*.tar.gz' -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2-)
-[ -n "$FILE" ] || exit 0
+# newest .tar or .tar.gz that is at least 15 seconds old (upload finished)
+FILE=$(find "$INBOX" -maxdepth 1 -type f \( -name '*.tar' -o -name '*.tar.gz' \) -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2- || true)
+if [ -z "$FILE" ]; then
+  [ -t 1 ] && echo "No tarball ready in $INBOX (needs a .tar or .tar.gz older than 15 seconds)"
+  exit 0
+fi
 log "Found $FILE"
 
 # integrity check
-if ! tar tzf "$FILE" >/dev/null 2>&1; then
+if ! tar tf "$FILE" >/dev/null 2>&1; then
   log "ERROR: $FILE is corrupt"; mv "$FILE" "$FILE.failed"; exit 1
 fi
 
 # extract into staging, never directly into the web root
-rm -rf "${STAGING:?}/$APP"
-mkdir -p "$STAGING/$APP"
-tar xzf "$FILE" -C "$STAGING/$APP" --no-same-owner
-if [ ! -f "$STAGING/$APP/index.html" ]; then
-  log "ERROR: no index.html in $FILE"; rm -rf "${STAGING:?}/$APP"; mv "$FILE" "$FILE.failed"; exit 1
+rm -rf "${STAGING:?}/$APP" "${STAGING:?}/_extract"
+mkdir -p "$STAGING/_extract"
+tar xf "$FILE" -C "$STAGING/_extract" --no-same-owner
+
+# index.html may be at the top, or inside a single top-level folder
+SRC="$STAGING/_extract"
+if [ ! -f "$SRC/index.html" ]; then
+  SUB=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -1 || true)
+  if [ -n "$SUB" ] && [ -f "$SUB/index.html" ]; then SRC="$SUB"; fi
 fi
+if [ ! -f "$SRC/index.html" ]; then
+  log "ERROR: no index.html in $FILE"; rm -rf "${STAGING:?}/_extract"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+mv "$SRC" "$STAGING/$APP"
+rm -rf "${STAGING:?}/_extract"
 
 # move the live folder to backups (skipped on the very first deploy)
 BK=""
@@ -56,5 +68,5 @@ fi
 log "Deployed $FILE to $WEBROOT/$APP"
 
 # housekeeping
-mv "$FILE" "$INBOX/processed/"
+mv "$FILE" "$INBOX/processed/$(date +%Y%m%d%H%M%S)-$(basename "$FILE")"
 ls -1d "$BACKUP_DIR/${APP}"_* 2>/dev/null | sort -V | head -n -"$KEEP" | xargs -r rm -rf || true
