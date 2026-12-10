@@ -1,3 +1,23 @@
+$ ls -lrth
+total 600K
+-rw-rw-rw-   1 root    root 6.1K Dec 10 07:50 angular.json
+-rw-rw-rw-   1 root    root 1.1K Dec 10 07:50 README.md
+-rw-rw-rw-   1 root    root 1015 Dec 10 07:50 karma.conf.js
+-rw-rw-rw-   1 root    root 523K Dec 10 07:50 package-lock.json
+-rw-rw-rw-   1 root    root 2.3K Dec 10 07:50 package.json
+drwxrwxrwx   9 root    root 4.0K Dec 10 07:50 src
+-rw-rw-rw-   1 root    root  333 Dec 10 07:50 tsconfig.spec.json
+-rw-rw-rw-   1 root    root  618 Dec 10 07:50 tsconfig.json
+-rw-rw-rw-   1 root    root  402 Dec 10 07:50 tsconfig.app.json
+-rw-rw-rw-   1 root    root 3.2K Dec 10 07:50 tslint.json
+drwxr-xr-x 615 default root  20K Dec 10 07:50 node_modules
+drwxr-xr-x   3 default root   17 Dec 10 07:51 dist
+$ pwd
+/builds/it-tss/irm/frontend/rfm-ui
+$ echo "$BUILD_ID" > "$DIST_PATH/build-info.txt"
+/usr/bin/bash: line 262: dist/rfm/browser/build-info.txt: No such file or directory
+
+
 stages:
   - build
   - deploy
