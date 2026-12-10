@@ -1,3 +1,91 @@
+stages:
+  - build
+  - deploy
+  - verify
+
+variables:
+  ANGULAR_DIR: "."
+  DIST_PATH: "dist/<project>/browser"          # your real build output folder
+  BUILD_ID: "${CI_COMMIT_SHORT_SHA}-${CI_PIPELINE_ID}"   # NEW
+
+build_app:
+  stage: build
+  image: $NODE_IMAGE
+  tags:
+    - common_runner
+  script:
+    - cd "$ANGULAR_DIR"
+    - export NPM_CONFIG_USERCONFIG="$NPMRC_FILE"
+    - npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+    - npx ng build --configuration production --base-href /rfm/     # NEW: base-href
+    - test -f "$DIST_PATH/index.html"
+    - echo "$BUILD_ID" > "$DIST_PATH/build-info.txt"                  # NEW
+    - tar czf "$CI_PROJECT_DIR/app-${BUILD_ID}.tar.gz" -C "$DIST_PATH" .   # NEW: name
+  artifacts:
+    paths:
+      - app-*.tar.gz
+    expire_in: 1 week
+
+.nginx_curl:
+  before_script:
+    - CA_OPT=""; if [ -n "${NGINX_PREPROD_CA_CERT:-}" ]; then CA_OPT="--cacert ${NGINX_PREPROD_CA_CERT}"; fi
+
+deploy_app:
+  extends: .nginx_curl
+  stage: deploy
+  image: $DEPLOY_IMAGE
+  tags:
+    - deploy_runner
+  needs: ["build_app"]
+  script:
+    - |
+      FILE="app-${BUILD_ID}.tar.gz"
+      ls -lh "$FILE"
+      STATUS=$(curl -sS -o /dev/null -w "%{http_code}" $CA_OPT \
+        --max-time 300 --retry 2 \
+        -u "${NGINX_USER}:${NGINX_PASSWD}" \
+        -T "$FILE" "${DEPLOY_HOST}/deploy-inbox/${FILE}")
+      echo "HTTP status: $STATUS"
+      case "$STATUS" in 201|204) echo "Uploaded $FILE";; *) echo "Upload failed"; exit 1;; esac
+
+verify_deploy:
+  extends: .nginx_curl
+  stage: verify
+  image: $DEPLOY_IMAGE
+  tags:
+    - deploy_runner
+  needs: ["deploy_app"]
+  script:
+    - |
+      for i in $(seq 1 18); do
+        GOT=$(curl -sS $CA_OPT "${DEPLOY_HOST}/rfm/build-info.txt" | head -c 64 | tr -d '\r\n' || true)
+        echo "attempt $i: live build = '${GOT}'"
+        if [ "$GOT" = "$BUILD_ID" ]; then echo "New build is live"; exit 0; fi
+        sleep 10
+      done
+      echo "New build did not go live within 3 minutes"; exit 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+========================================================================================================================
 systemctl --user show deploy-rfm.service -p Result -p ExecMainStatus -p ExecMainStartTimestamp
 Result=success
 ExecMainStartTimestamp=
