@@ -1,3 +1,42 @@
+ systemctl --user start deploy-rfm.service
+[nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user status deploy-rfm.service
+● deploy-rfm.service - Deploy RFM Angular build from the inbox
+   Loaded: loaded (/home/nodeuser/.config/systemd/user/deploy-rfm.service; static; vendor preset: enabled)
+   Active: inactive (dead)
+[nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user start deploy-rfm.service
+[nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user status deploy-rfm.service
+● deploy-rfm.service - Deploy RFM Angular build from the inbox
+   Loaded: loaded (/home/nodeuser/.config/systemd/user/deploy-rfm.service; static; vendor preset: enabled)
+   Active: inactive (dead)
+[nodeuser@tss-idea-irm-web-preprod user]$ cat /nginx/nginx_devsecops/logs/service.log
+[nodeuser@tss-idea-irm-web-preprod user]$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=================================================================================================================================
+
+
 [Unit]
 Description=Deploy RFM Angular build from the inbox
 
