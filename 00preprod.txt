@@ -1,4 +1,11 @@
- systemctl --user start deploy-rfm.service
+systemctl --user show deploy-rfm.service -p Result -p ExecMainStatus -p ExecMainStartTimestamp
+Result=success
+ExecMainStartTimestamp=
+ExecMainStatus=0
+
+
+
+systemctl --user start deploy-rfm.service
 [nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user status deploy-rfm.service
 ● deploy-rfm.service - Deploy RFM Angular build from the inbox
    Loaded: loaded (/home/nodeuser/.config/systemd/user/deploy-rfm.service; static; vendor preset: enabled)
