@@ -37,14 +37,18 @@ rm -rf "${STAGING:?}/$APP" "${STAGING:?}/_extract"
 mkdir -p "$STAGING/_extract"
 tar xf "$FILE" -C "$STAGING/_extract" --no-same-owner
 
-# index.html may be at the top, or inside a single top-level folder
+# Keep the tarball layout as-is (browser/, preferred-routes.json, 3rdpartylicenses.txt, ...).
+# Only unwrap a single generic wrapper folder (e.g. cmm/ or dist/), never browser/.
 SRC="$STAGING/_extract"
-if [ ! -f "$SRC/index.html" ]; then
-  SUB=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -1 || true)
-  if [ -n "$SUB" ] && [ -f "$SUB/index.html" ]; then SRC="$SUB"; fi
+mapfile -t TOP < <(find "$SRC" -mindepth 1 -maxdepth 1)
+if [ "${#TOP[@]}" -eq 1 ] && [ -d "${TOP[0]}" ] && [ "$(basename "${TOP[0]}")" != "browser" ]; then
+  SRC="${TOP[0]}"
 fi
-if [ ! -f "$SRC/index.html" ]; then
-  log "ERROR: no index.html in $FILE"; rm -rf "${STAGING:?}/_extract"; mv "$FILE" "$FILE.failed"; exit 1
+
+# sanity check: index.html must be at the top level or under browser/
+if [ ! -f "$SRC/index.html" ] && [ ! -f "$SRC/browser/index.html" ]; then
+  log "ERROR: no index.html (or browser/index.html) in $FILE"
+  rm -rf "${STAGING:?}/_extract"; mv "$FILE" "$FILE.failed"; exit 1
 fi
 mv "$SRC" "$STAGING/$APP"
 rm -rf "${STAGING:?}/_extract"
@@ -70,7 +74,3 @@ log "Deployed $FILE to $WEBROOT/$APP"
 # housekeeping
 mv "$FILE" "$INBOX/processed/$(date +%Y%m%d%H%M%S)-$(basename "$FILE")"
 ls -1d "$BACKUP_DIR/${APP}"_* 2>/dev/null | sort -V | head -n -"$KEEP" | xargs -r rm -rf || true
-
-
-
-
