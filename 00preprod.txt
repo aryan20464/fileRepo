@@ -1,194 +1,76 @@
-$ ls -lrth
-total 600K
--rw-rw-rw-   1 root    root 6.1K Dec 10 07:50 angular.json
--rw-rw-rw-   1 root    root 1.1K Dec 10 07:50 README.md
--rw-rw-rw-   1 root    root 1015 Dec 10 07:50 karma.conf.js
--rw-rw-rw-   1 root    root 523K Dec 10 07:50 package-lock.json
--rw-rw-rw-   1 root    root 2.3K Dec 10 07:50 package.json
-drwxrwxrwx   9 root    root 4.0K Dec 10 07:50 src
--rw-rw-rw-   1 root    root  333 Dec 10 07:50 tsconfig.spec.json
--rw-rw-rw-   1 root    root  618 Dec 10 07:50 tsconfig.json
--rw-rw-rw-   1 root    root  402 Dec 10 07:50 tsconfig.app.json
--rw-rw-rw-   1 root    root 3.2K Dec 10 07:50 tslint.json
-drwxr-xr-x 615 default root  20K Dec 10 07:50 node_modules
-drwxr-xr-x   3 default root   17 Dec 10 07:51 dist
-$ pwd
-/builds/it-tss/irm/frontend/rfm-ui
-$ echo "$BUILD_ID" > "$DIST_PATH/build-info.txt"
-/usr/bin/bash: line 262: dist/rfm/browser/build-info.txt: No such file or directory
+#!/bin/bash
+set -euo pipefail
+
+BASE=/node/nginx_devsecops
+INBOX=$BASE/deploy-inbox
+STAGING=$BASE/staging
+BACKUP_DIR=$BASE/cmm_backups
+LOG=$BASE/logs/deploy.log
+
+WEBROOT=/node/nginx/html
+APP=cmm
+KEEP=5
+
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+
+mkdir -p "$INBOX/processed" "$STAGING" "$BACKUP_DIR" "$BASE/logs"
+
+# only one run at a time
+exec 9>"$BASE/.deploy.lock"
+flock -n 9 || exit 0
+
+# newest .tar or .tar.gz that is at least 15 seconds old (upload finished)
+FILE=$(find "$INBOX" -maxdepth 1 -type f \( -name '*.tar' -o -name '*.tar.gz' \) -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2- || true)
+if [ -z "$FILE" ]; then
+  [ -t 1 ] && echo "No tarball ready in $INBOX (needs a .tar or .tar.gz older than 15 seconds)"
+  exit 0
+fi
+log "Found $FILE"
+
+# integrity check
+if ! tar tf "$FILE" >/dev/null 2>&1; then
+  log "ERROR: $FILE is corrupt"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+
+# extract into staging, never directly into the web root
+rm -rf "${STAGING:?}/$APP" "${STAGING:?}/_extract"
+mkdir -p "$STAGING/_extract"
+tar xf "$FILE" -C "$STAGING/_extract" --no-same-owner
+
+# index.html may be at the top, or inside a single top-level folder
+SRC="$STAGING/_extract"
+if [ ! -f "$SRC/index.html" ]; then
+  SUB=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -1 || true)
+  if [ -n "$SUB" ] && [ -f "$SUB/index.html" ]; then SRC="$SUB"; fi
+fi
+if [ ! -f "$SRC/index.html" ]; then
+  log "ERROR: no index.html in $FILE"; rm -rf "${STAGING:?}/_extract"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+mv "$SRC" "$STAGING/$APP"
+rm -rf "${STAGING:?}/_extract"
+
+# move the live folder to backups (skipped on the very first deploy)
+BK=""
+if [ -d "$WEBROOT/$APP" ]; then
+  BASE_BK="$BACKUP_DIR/${APP}_$(date +%Y%m%d)"
+  BK="$BASE_BK"; n=1
+  while [ -e "$BK" ]; do BK="$BASE_BK-$n"; n=$((n+1)); done
+  mv "$WEBROOT/$APP" "$BK"
+  log "Old build moved to $BK"
+fi
+
+# put the new build live, roll back if that fails
+if ! mv "$STAGING/$APP" "$WEBROOT/$APP"; then
+  log "ERROR: could not place new build"
+  [ -n "$BK" ] && mv "$BK" "$WEBROOT/$APP" && log "Rolled back to previous build"
+  exit 1
+fi
+log "Deployed $FILE to $WEBROOT/$APP"
+
+# housekeeping
+mv "$FILE" "$INBOX/processed/$(date +%Y%m%d%H%M%S)-$(basename "$FILE")"
+ls -1d "$BACKUP_DIR/${APP}"_* 2>/dev/null | sort -V | head -n -"$KEEP" | xargs -r rm -rf || true
 
 
-stages:
-  - build
-  - deploy
-  - verify
 
-variables:
-  ANGULAR_DIR: "."
-  DIST_PATH: "dist/<project>/browser"          # your real build output folder
-  BUILD_ID: "${CI_COMMIT_SHORT_SHA}-${CI_PIPELINE_ID}"   # NEW
 
-build_app:
-  stage: build
-  image: $NODE_IMAGE
-  tags:
-    - common_runner
-  script:
-    - cd "$ANGULAR_DIR"
-    - export NPM_CONFIG_USERCONFIG="$NPMRC_FILE"
-    - npm ci --legacy-peer-deps --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
-    - npx ng build --configuration production --base-href /rfm/     # NEW: base-href
-    - test -f "$DIST_PATH/index.html"
-    - echo "$BUILD_ID" > "$DIST_PATH/build-info.txt"                  # NEW
-    - tar czf "$CI_PROJECT_DIR/app-${BUILD_ID}.tar.gz" -C "$DIST_PATH" .   # NEW: name
-  artifacts:
-    paths:
-      - app-*.tar.gz
-    expire_in: 1 week
-
-.nginx_curl:
-  before_script:
-    - CA_OPT=""; if [ -n "${NGINX_PREPROD_CA_CERT:-}" ]; then CA_OPT="--cacert ${NGINX_PREPROD_CA_CERT}"; fi
-
-deploy_app:
-  extends: .nginx_curl
-  stage: deploy
-  image: $DEPLOY_IMAGE
-  tags:
-    - deploy_runner
-  needs: ["build_app"]
-  script:
-    - |
-      FILE="app-${BUILD_ID}.tar.gz"
-      ls -lh "$FILE"
-      STATUS=$(curl -sS -o /dev/null -w "%{http_code}" $CA_OPT \
-        --max-time 300 --retry 2 \
-        -u "${NGINX_USER}:${NGINX_PASSWD}" \
-        -T "$FILE" "${DEPLOY_HOST}/deploy-inbox/${FILE}")
-      echo "HTTP status: $STATUS"
-      case "$STATUS" in 201|204) echo "Uploaded $FILE";; *) echo "Upload failed"; exit 1;; esac
-
-verify_deploy:
-  extends: .nginx_curl
-  stage: verify
-  image: $DEPLOY_IMAGE
-  tags:
-    - deploy_runner
-  needs: ["deploy_app"]
-  script:
-    - |
-      for i in $(seq 1 18); do
-        GOT=$(curl -sS $CA_OPT "${DEPLOY_HOST}/rfm/build-info.txt" | head -c 64 | tr -d '\r\n' || true)
-        echo "attempt $i: live build = '${GOT}'"
-        if [ "$GOT" = "$BUILD_ID" ]; then echo "New build is live"; exit 0; fi
-        sleep 10
-      done
-      echo "New build did not go live within 3 minutes"; exit 1
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-========================================================================================================================
-systemctl --user show deploy-rfm.service -p Result -p ExecMainStatus -p ExecMainStartTimestamp
-Result=success
-ExecMainStartTimestamp=
-ExecMainStatus=0
-
-
-
-systemctl --user start deploy-rfm.service
-[nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user status deploy-rfm.service
-● deploy-rfm.service - Deploy RFM Angular build from the inbox
-   Loaded: loaded (/home/nodeuser/.config/systemd/user/deploy-rfm.service; static; vendor preset: enabled)
-   Active: inactive (dead)
-[nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user start deploy-rfm.service
-[nodeuser@tss-idea-irm-web-preprod user]$ systemctl --user status deploy-rfm.service
-● deploy-rfm.service - Deploy RFM Angular build from the inbox
-   Loaded: loaded (/home/nodeuser/.config/systemd/user/deploy-rfm.service; static; vendor preset: enabled)
-   Active: inactive (dead)
-[nodeuser@tss-idea-irm-web-preprod user]$ cat /nginx/nginx_devsecops/logs/service.log
-[nodeuser@tss-idea-irm-web-preprod user]$
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-=================================================================================================================================
-
-
-[Unit]
-Description=Deploy RFM Angular build from the inbox
-
-[Service]
-Type=oneshot
-ExecStart=/bin/bash -c '/bin/bash /nginx/nginx_devsecops/bin/deploy-rfm.sh >> /nginx/nginx_devsecops/logs/service.log 2>&1'
-
--------------------------------------------------------------------------
-
-~/.config/systemd/user/deploy-rfm.timer:
-
-[Unit]
-Description=Run the RFM deploy check every minute
-
-[Timer]
-OnCalendar=minutely
-AccuracySec=5s
-Unit=deploy-rfm.service
-
-[Install]
-WantedBy=timers.target
-
-
----------------------------------------------------------------------------
-systemctl --user daemon-reload
-
-# one manual run through systemd, to prove the service works
-systemctl --user start deploy-rfm.service
-systemctl --user status deploy-rfm.service
-cat /nginx/nginx_devsecops/logs/service.log
-
-# start the schedule, now and at every boot
-systemctl --user enable --now deploy-rfm.timer
-systemctl --user list-timers
-
-
----------------------------------------------------------------------------
-
-loginctl enable-linger nodeuser
-loginctl show-user nodeuser | grep Linger     # should say Linger=yes
