@@ -1,28 +1,62 @@
+NGINX DEPLOY BUNDLE - cmm and rforex (base /node/nginx_devsecops, web root /node/nginx/html)
+
+Tarball names (exact, per app):
+  cmm.tar      or  cmm.tar.gz      -> uploaded to /deploy-inbox/cmm/
+  rforex.tar   or  rforex.tar.gz   -> uploaded to /deploy-inbox/rforex/
+Any other file name in an inbox is ignored by the scripts.
+
+Layout:
+  /node/nginx_devsecops/bin/            deploy-cmm.sh, deploy-rforex.sh
+  /node/nginx_devsecops/cmm/            deploy-inbox/(processed), staging, backups, logs
+  /node/nginx_devsecops/rforex/         deploy-inbox/(processed), staging, backups, logs
+
+Each section below is separated by a ------------ line. The "# FILE" line names where
+the content goes; it is not part of the file.
+
+
+------------
+# FILE 0: SETUP COMMANDS (run once as the deploy user)
+------------
+BASE=/node/nginx_devsecops
+for APP in cmm rforex; do
+  mkdir -p $BASE/$APP/deploy-inbox/processed $BASE/$APP/staging $BASE/$APP/backups $BASE/$APP/logs
+done
+mkdir -p $BASE/bin ~/.config/systemd/user
+
+# carry over the existing cmm backups (delete the old folders after everything works)
+mv $BASE/cmm_backups/* $BASE/cmm/backups/ 2>/dev/null || true
+
+
+------------
+# FILE 1: /node/nginx_devsecops/bin/deploy-cmm.sh
+------------
 #!/bin/bash
 set -euo pipefail
 
+APP=cmm
 BASE=/node/nginx_devsecops
-INBOX=$BASE/deploy-inbox
-STAGING=$BASE/staging
-BACKUP_DIR=$BASE/cmm_backups
-LOG=$BASE/logs/deploy.log
+APPDIR=$BASE/$APP
+INBOX=$APPDIR/deploy-inbox
+STAGING=$APPDIR/staging
+BACKUP_DIR=$APPDIR/backups
+LOG=$APPDIR/logs/deploy.log
 
 WEBROOT=/node/nginx/html
-APP=cmm
 KEEP=5
 
-log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+log() { echo "$(date '+%F %T') [$APP] $*" | tee -a "$LOG"; }
 
-mkdir -p "$INBOX/processed" "$STAGING" "$BACKUP_DIR" "$BASE/logs"
+mkdir -p "$INBOX/processed" "$STAGING" "$BACKUP_DIR" "$APPDIR/logs"
+touch "$APPDIR/logs/last-run"          # heartbeat: proves the timer is firing
 
 # only one run at a time
-exec 9>"$BASE/.deploy.lock"
+exec 9>"$APPDIR/.deploy.lock"
 flock -n 9 || exit 0
 
-# newest .tar or .tar.gz that is at least 15 seconds old (upload finished)
-FILE=$(find "$INBOX" -maxdepth 1 -type f \( -name '*.tar' -o -name '*.tar.gz' \) -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2- || true)
+# the tarball must be named exactly cmm.tar or cmm.tar.gz, and at least 15 seconds old (upload finished)
+FILE=$(find "$INBOX" -maxdepth 1 -type f \( -name "${APP}.tar" -o -name "${APP}.tar.gz" \) -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2- || true)
 if [ -z "$FILE" ]; then
-  [ -t 1 ] && echo "No tarball ready in $INBOX (needs a .tar or .tar.gz older than 15 seconds)"
+  [ -t 1 ] && echo "No tarball ready in $INBOX (needs ${APP}.tar or ${APP}.tar.gz older than 15 seconds)"
   exit 0
 fi
 log "Found $FILE"
@@ -74,3 +108,201 @@ log "Deployed $FILE to $WEBROOT/$APP"
 # housekeeping
 mv "$FILE" "$INBOX/processed/$(date +%Y%m%d%H%M%S)-$(basename "$FILE")"
 ls -1d "$BACKUP_DIR/${APP}"_* 2>/dev/null | sort -V | head -n -"$KEEP" | xargs -r rm -rf || true
+
+
+------------
+# FILE 2: /node/nginx_devsecops/bin/deploy-rforex.sh
+------------
+#!/bin/bash
+set -euo pipefail
+
+APP=rforex
+BASE=/node/nginx_devsecops
+APPDIR=$BASE/$APP
+INBOX=$APPDIR/deploy-inbox
+STAGING=$APPDIR/staging
+BACKUP_DIR=$APPDIR/backups
+LOG=$APPDIR/logs/deploy.log
+
+WEBROOT=/node/nginx/html
+KEEP=5
+
+log() { echo "$(date '+%F %T') [$APP] $*" | tee -a "$LOG"; }
+
+mkdir -p "$INBOX/processed" "$STAGING" "$BACKUP_DIR" "$APPDIR/logs"
+touch "$APPDIR/logs/last-run"          # heartbeat: proves the timer is firing
+
+# only one run at a time
+exec 9>"$APPDIR/.deploy.lock"
+flock -n 9 || exit 0
+
+# the tarball must be named exactly rforex.tar or rforex.tar.gz, and at least 15 seconds old (upload finished)
+FILE=$(find "$INBOX" -maxdepth 1 -type f \( -name "${APP}.tar" -o -name "${APP}.tar.gz" \) -mmin +0.25 -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2- || true)
+if [ -z "$FILE" ]; then
+  [ -t 1 ] && echo "No tarball ready in $INBOX (needs ${APP}.tar or ${APP}.tar.gz older than 15 seconds)"
+  exit 0
+fi
+log "Found $FILE"
+
+# integrity check
+if ! tar tf "$FILE" >/dev/null 2>&1; then
+  log "ERROR: $FILE is corrupt"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+
+# extract into staging, never directly into the web root
+rm -rf "${STAGING:?}/$APP" "${STAGING:?}/_extract"
+mkdir -p "$STAGING/_extract"
+tar xf "$FILE" -C "$STAGING/_extract" --no-same-owner
+
+# Keep the tarball layout as-is (browser/, preferred-routes.json, 3rdpartylicenses.txt, ...).
+# Only unwrap a single generic wrapper folder (e.g. rforex/ or dist/), never browser/.
+SRC="$STAGING/_extract"
+mapfile -t TOP < <(find "$SRC" -mindepth 1 -maxdepth 1)
+if [ "${#TOP[@]}" -eq 1 ] && [ -d "${TOP[0]}" ] && [ "$(basename "${TOP[0]}")" != "browser" ]; then
+  SRC="${TOP[0]}"
+fi
+
+# sanity check: index.html must be at the top level or under browser/
+if [ ! -f "$SRC/index.html" ] && [ ! -f "$SRC/browser/index.html" ]; then
+  log "ERROR: no index.html (or browser/index.html) in $FILE"
+  rm -rf "${STAGING:?}/_extract"; mv "$FILE" "$FILE.failed"; exit 1
+fi
+mv "$SRC" "$STAGING/$APP"
+rm -rf "${STAGING:?}/_extract"
+
+# move the live folder to backups (skipped on the very first deploy)
+BK=""
+if [ -d "$WEBROOT/$APP" ]; then
+  BASE_BK="$BACKUP_DIR/${APP}_$(date +%Y%m%d)"
+  BK="$BASE_BK"; n=1
+  while [ -e "$BK" ]; do BK="$BASE_BK-$n"; n=$((n+1)); done
+  mv "$WEBROOT/$APP" "$BK"
+  log "Old build moved to $BK"
+fi
+
+# put the new build live, roll back if that fails
+if ! mv "$STAGING/$APP" "$WEBROOT/$APP"; then
+  log "ERROR: could not place new build"
+  [ -n "$BK" ] && mv "$BK" "$WEBROOT/$APP" && log "Rolled back to previous build"
+  exit 1
+fi
+log "Deployed $FILE to $WEBROOT/$APP"
+
+# housekeeping
+mv "$FILE" "$INBOX/processed/$(date +%Y%m%d%H%M%S)-$(basename "$FILE")"
+ls -1d "$BACKUP_DIR/${APP}"_* 2>/dev/null | sort -V | head -n -"$KEEP" | xargs -r rm -rf || true
+
+
+------------
+# FILE 3: ~/.config/systemd/user/deploy-cmm.service
+------------
+[Unit]
+Description=Deploy cmm build from the inbox
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c '/bin/bash /node/nginx_devsecops/bin/deploy-cmm.sh >> /node/nginx_devsecops/cmm/logs/service.log 2>&1'
+
+
+------------
+# FILE 4: ~/.config/systemd/user/deploy-cmm.timer
+------------
+[Unit]
+Description=Run the cmm deploy check every minute
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=5s
+Unit=deploy-cmm.service
+
+[Install]
+WantedBy=timers.target
+
+
+------------
+# FILE 5: ~/.config/systemd/user/deploy-rforex.service
+------------
+[Unit]
+Description=Deploy rforex build from the inbox
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c '/bin/bash /node/nginx_devsecops/bin/deploy-rforex.sh >> /node/nginx_devsecops/rforex/logs/service.log 2>&1'
+
+
+------------
+# FILE 6: ~/.config/systemd/user/deploy-rforex.timer
+------------
+[Unit]
+Description=Run the rforex deploy check every minute
+
+[Timer]
+OnCalendar=*:*:30
+AccuracySec=5s
+Unit=deploy-rforex.service
+
+[Install]
+WantedBy=timers.target
+
+
+------------
+# STEP 7: ACTIVATE (run after the files above are in place)
+------------
+# First stop whatever runs the old cmm script: systemctl --user list-timers
+#   then: systemctl --user disable --now <old-timer-name>
+# (if the old units are already called deploy-cmm.*, the new files simply replace them)
+
+systemctl --user daemon-reload
+systemctl --user enable --now deploy-cmm.timer deploy-rforex.timer
+systemctl --user list-timers
+
+# keep the timers running after logout (check that it says Linger=yes)
+loginctl enable-linger $USER
+loginctl show-user $USER | grep Linger
+
+
+------------
+# STEP 8: NGINX - one upload location per app (replaces the old single /deploy-inbox/ block)
+------------
+# Copy your existing /deploy-inbox/ location block twice and change only the
+# location line and the alias line. Keep your current auth_basic, allow/deny,
+# limit_except and client_max_body_size settings inside each block.
+
+location /deploy-inbox/cmm/ {
+    alias /node/nginx_devsecops/cmm/deploy-inbox/;
+    # ...your existing dav_methods, auth_basic, limit_except, client_max_body_size...
+}
+
+location /deploy-inbox/rforex/ {
+    alias /node/nginx_devsecops/rforex/deploy-inbox/;
+    # ...same settings...
+}
+
+# then: nginx -t && nginx -s reload
+
+
+------------
+# STEP 9: PIPELINE - fixed tarball names and upload URLs
+------------
+# cmm pipeline: build the tarball with the fixed name and upload it to the cmm inbox
+tar czf "$CI_PROJECT_DIR/cmm.tar.gz" -C "$DIST_PATH" .
+-T "cmm.tar.gz" "${DEPLOY_HOST}/deploy-inbox/cmm/cmm.tar.gz"
+
+# rforex pipeline
+tar czf "$CI_PROJECT_DIR/rforex.tar.gz" -C "$DIST_PATH" .
+-T "rforex.tar.gz" "${DEPLOY_HOST}/deploy-inbox/rforex/rforex.tar.gz"
+
+# also update the artifact path in each build job (cmm.tar.gz / rforex.tar.gz)
+# and the FILE= variable in each deploy job to the same fixed name.
+
+
+------------
+# STEP 10: TEST
+------------
+# Run each pipeline, or copy a test cmm.tar / rforex.tar into the matching inbox.
+# Within about a minute check:
+#   /node/nginx_devsecops/cmm/logs/deploy.log       and   ls /node/nginx/html/cmm
+#   /node/nginx_devsecops/rforex/logs/deploy.log    and   ls /node/nginx/html/rforex
+#   ls -l /node/nginx_devsecops/cmm/backups /node/nginx_devsecops/rforex/backups
+# The heartbeat files (cmm/logs/last-run, rforex/logs/last-run) update every minute
+# when the timers are firing.
