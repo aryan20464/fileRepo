@@ -1,15 +1,346 @@
-CF-Requested Source,CF-Requested Destination,CF-__Requested__source port,CF-Requested Service,CF-Requested Application,CF-Requested User,CF-Requested URL Category,CF-Requested Action,CF-__Requested__Comments
-"10.176.8.129, 10.176.8.130","10.176.8.130, 10.176.8.129",any,"tcp/22, udp/53, tcp/1522, tcp/1624, tcp/1625, tcp/1630, tcp/5353, udp/5353, tcp/6100, tcp/6200, tcp/8888, tcp/9000-65500, udp/9000-65500",any,any,any,Allow,"Intercommunication - rForex DB Node 1 and 2 [NODE IP] To rForex DB Node 1 and 2 [NODE IP]; Oracle RAC Cluster ports"
-"10.176.8.179, 10.176.8.180","10.176.8.180, 10.176.8.179",any,"tcp/22, udp/53, tcp/1522, tcp/1624, tcp/1625, tcp/1630, tcp/5353, udp/5353, tcp/6100, tcp/6200, tcp/8888, tcp/9000-65500, udp/9000-65500",any,any,any,Allow,"Intercommunication - rForex DB Node 1 and 2 [Virtual IP] To rForex DB 1 and 2 [Virtual IP]; Oracle RAC Cluster ports"
-
-
-
-
-id	Queue	Subject	Status	TimeEstimated	TimeWorked	TimeLeft	Priority	FinalPriority	Owner	Requestors	Cc	AdminCc	Due	Told	Created	Resolved	LastUpdated	getParent	getSubTicketsIds	CF-Source NAT Location	CF-Destination NAT Location	CF-Port Translation Location	CF-Expires	CF-Requested Source	CF-Request Action Type	CF-Work Order Timestamp	CF-Requested User	CF-Requested Destination	CF-Requested Application	CF-Requested Service	CF-Requested URL Category	CF-Requested Action	CF-Requested Source NAT	CF-Ticket Template Name	CF-Ticket Template ID	CF-Requested Destination NAT	CF-Requested Port Translation	CF-Workflow	CF-Owning Group	CF-Requested NAT Type	CF-Additional Responsible Groups	CF-Pending Responsible Groups	CF-CMS ticket id	CF-Firewall Name	CF-Firewall IP Address	CF-Firewall Brand	CF-Firewall Management Server	CF-Firewall Policy	CF-Firewall Last Report	CF-Firewall Last Report Date	CF-Requested UserGroup	CF-Change UserGroup	CF-Requested URL	CF-Change URL	CF-Requested Category	CF-Change Category	CF-Requested Web Action	CF-Change Web Action	CF-Organization Methodology	CF-Category to Update	CF-Change Source	CF-Change User	CF-Requested Object Action Type	CF-Change Object Action Type	CF-Change Destination	CF-Change Application	CF-Change Service	CF-Change URL Category	CF-Change Action	CF-Change Source NAT	CF-Change Destination NAT	CF-Change Port Translation	CF-Change NAT Type	CF-Change Implementation Notes	CF-Initial Plan Start Time	CF-Traffic Change Time	CF-Form Type	CF-Change Validation Result	CF-Create tickets from attachment	CF-Risks Number	CF-Risks Details	CF-Translated Source	CF-Requested Object Action	CF-Translated Destination	CF-Change Object Action	CF-Translated Service	CF-Requested Object Name	CF-Automatically Implemented	CF-Change Object Name	CF-Already Works Firewalls	CF-Requested IPs To Add	CF-Change IPs To Add	CF-Requested IPs To Remove	CF-Change IPs To Remove	CF-Requested Object Scope	CF-Change Object Scope	CF-Is Work Order Editable	CF-Is Active Change Applicable	CF-Object Change Validation Result	CF-Affected Rules Result	CF-Firewall Provider-1	CF-Rule Identifier	CF-Rule Display Id	CF-Rule Snippet	CF-Rule Line Num	CF-Rule Action	CF-Rule Removal Related Query	CF-Rule Removal Related Tickets	CF-Rule Removal Related Tickets Requestors	CF-Rule Removal Users to Notify	CF-Rule Removal Related Info For Rule	CF-Requested Rule Removal Action	CF-Change Rule Removal Action	CF-Rule Removal Hit Count	CF-Rule Removal Hit Count Duration	CF-Rule Removal Last Used on	CF-Rule Removal First Log Date	CF-Rule Removal Last Log Date	CF-Rule Removal Usage Info	CF-Rule Removal Ticket Origin	CF-Rule Removal Show Related Tickets	CF-Rule Removal Skip to Approve	CF-Risk Level	CF-Recertification Related Tickets Calculation Date	CF-report pdf	CF-Recertification Candidate Devices	CF-Recertified Traffic Ticket	CF-Rule Removal Notify Not responded	CF-Recertification Status	CF-work order pdf	CF-Application Default Services	CF-Recommend Reimplement	CF-report pdf for traffic to be allowed	CF-report pdf for traffic to be dropped	CF-Firewall Name for Traffic to be Allowed	CF-Firewall Name for Traffic to be Dropped	CF-Implementation Recommendations	CF-Change Request Origin Type	CF-Pending Target Status	CF-Has Wider Objects	CF-CLI Push Status	CF-Was Implementation Recommendations Edited	CF-Implementation Recommendations Messages	CF-Implementation Recommendations Status	CF-Recommendation Status	CF-Rule Removal Policy Name	CF-Active Change Management Device	CF-Initial Plan status	CF-AppViz Application Name	CF-AppViz Application ID	CF-Firewall Brand ID	CF-Multicast Traffic Change Request	CF-Rule Modification Status	CF-Rule Modification Added Traffic	CF-Rule Modification Removed Traffic	CF-Rule Modification Translated Original Source	CF-Rule Modification Translated Original Destination	CF-Rule Modification Translated Original Service	CF-Change Request Description	CF-Active Change Original Container Name	CF-Unrouted Tuples	CF-Original Requested Tuple	CF-Original Change Tuple	CF-Source replaced by NAT	CF-Destination replaced by NAT	CF-Validation Result Details	CF-Backup Of Devices	CF-Active change performed automatically	CF-Sub Request Type	CF-Firewall ADOM	CF-Cloud Region	CF-Firewall Domain	CF-Policy Group Name	CF-Policy Group Relevant Devices	CF-Policy Group All Devices	CF-Cloud Account	CF-Cloud VPC	CF-Cloud SecurityGroupID	CF-Cloud User-Defined Account Name	CF-Ticket Backup Of Devices	CF-Rule Scope	CF-__Requested__Requested Source Group Name	CF-__Requested__Requested Destination Group Name	CF-__Requested__Requested Service Group Name	CF-__Change__Requested Source Group Name	CF-__Change__Requested Destination Group Name	CF-__Change__Requested Service Group Name	CF-Requested object change actions list	CF-Requested object change smart choice indication	CF-__Requested__Access Lists	CF-__Change__Access Lists	CF-SaaS Work Order Calculation Id	CF-SaaS Work Order Calculation Status	CF-SaaS Edit Work Order Job Status	CF-Requested Object Values	CF-Work Order Result Version	CF-Change Object Values	CF-Sub-ticket creation messages	CF-HOD email	CF-Dependentapplication	CF-Date	CF-Policy Id	CF-NewCI	CF-Permanent Rule	CF-HiddenDependentApplication	CF-__Requested__source port	CF-__Change__source port	CF-CFSubject	CF-CFOwner	CF-Change request justification	CF-sample csv	CF-RequesterDepartmentName	CF-__Requested__Comments	CF-__Change__Comments	CF-Rule Modification Added Source	CF-System IP address	CF-Rule Modification Added Destination	CF-Belonges to	CF-Rule Modification Added Service	CF-Name/Description of system/server	CF-Rule Modification Added Application	CF-location	CF-Rule Modification Removed Source	CF-Access Request file	CF-Rule Modification Removed Destination	CF-FAR Actions	CF-Rule Modification Removed Service	CF-ZONE	CF-Rule Modification Removed Application	CF-Account Aggregator Platformrq	CF-__Change__url	CF-__Requested__url	CF-Existing FAR	CF-Existing FAR no.	CF-Existing FAR Expire Date	CF-Comment	CF-High	CF-Low	CF-Medium	CF-Info	CF-Total	CF-Deviations	CF-Deviation Number	CF-Deviation Expiry Date	CF-OpenObservations	CF-Parent Reference CR	CF-ReferenceTicketCreated	CF-Number of Creation	CF-Reason for Temporary	CF-NI Review Start Time	CF-NI Review End Time	CF-Action Executor Details	Approve_ElapsedTime	Create Work Order_ElapsedTime	Dep Deprt Review1_ElapsedTime	Dep Deprt Review2_ElapsedTime	Deprt. Approval_ElapsedTime	Dept. Review_ElapsedTime	Full Change Request_ElapsedTime	HOD Approval_ElapsedTime	Implement_ElapsedTime	ISD _ElapsedTime	ISD APP ISO_ElapsedTime	ISD Approver_ElapsedTime	ISD Network_ElapsedTime	Matched_ElapsedTime	Network_ElapsedTime	Network HOD_ElapsedTime	Network Review1_ElapsedTime	Network Review2_ElapsedTime	New_ElapsedTime	NI_ElapsedTime	NI approve_ElapsedTime	Ni Implement_ElapsedTime	NI Plan_ElapsedTime	NI review_ElapsedTime	Notify Requestors_ElapsedTime	Operational Review_ElapsedTime	Pending Match_ElapsedTime	Pending Response_ElapsedTime	Requestor Response_ElapsedTime	Review_ElapsedTime	User Accept_ElapsedTime	User Confirmed_ElapsedTime	User Disapproved_ElapsedTime	Validate_ElapsedTime
-
-
-
-362987	Firewalls	Access between Staff UAT Range to Oracle DB RAC Cluster - rForex PREPROD	resolved	0	0	0	0	0	Nobody	one.com				2025-09-12 15:12:44	2025-08-13 11:16:42	2025-11-17 12:27:40	2025-11-17 12:28:07		363849, 363850					10.176.8.129, 10.176.8.130	Allow		any	10.176.8.130, 10.176.8.129	any	tcp/22, udp/53, tcp/1522, tcp/1624, tcp/1625, tcp/1630, tcp/5353, udp/5353, tcp/6100, tcp/6200, tcp/8888, tcp/9000-65500, udp/9000-65500	any	Allow		one Firewall Request IPv4 (Addition / Deletion / Modification)	606			one_new																							10.176.8.129, 10.176.8.130	any			10.176.8.130, 10.176.8.129	any	tcp/22, udp/53, tcp/1522, tcp/1624, tcp/1625, tcp/1630, tcp/5353, udp/5353, tcp/6100, tcp/6200, tcp/8888, tcp/9000-65500, udp/9000-65500	any	Allow								Traffic Change			0	<Risks Date="Mon Sep 01 19:39:34 2025" NoRisksMsg="&lt;table class=&quot;risks&quot; border=&quot;1&quot; cellpadding=&quot;6&quot; &gt;&lt;tr id=&quot;risks-title&quot; &gt;&lt;td colspan=&quot;3&quot; id=&quot;risks-titlebox-title&quot; class=&quot;titlebox-title 0&quot;&gt;Risk profile: Standard &lt;br&gt;Based on device: one-MUM-SEAWOODS-FW&lt;br&gt;Risk Check Result is from: Mon Sep 01 19:39:34 2025.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;top-risk&quot; &gt;&lt;strong&gt;No risks were found.&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" RisksURLs=""></Risks>	10.176.8.129-10.176.8.130		10.176.8.129-10.176.8.130		tcp/1522,tcp/8888,tcp/1624,tcp/9000-65500,tcp/1625,udp/9000-65500,tcp/6100,tcp/1630,tcp/6200,tcp/22,udp/5353,udp/53,tcp/5353												1																									No Risk																																							1	1																																			{"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}, {"level":"warning","device":"GBL_Core_FW 10_176_64_205","message":"Application/s: [icmp] were not found on the device, 'any' application will be used"}		IT-TSS				Yes	,IT-TSS,IT-TSS					Intercommunication between components of Oracle DB RAC Cluster, access from Staff UAT Range to above Oracle DB RAC Cluster		IT-TSS	Intercommunication - rForex DB Node 1 and 2 [NODE IP] To rForex DB Node 1 and 2 [NODE IP]; tcp/22 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.	Intercommunication - rForex DB Node 1 and 2 [NODE IP] To rForex DB Node 1 and 2 [NODE IP]; tcp/22 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.										rforex-preprod-oracle-rac.xlsx		Addition		PRE-PROD		IDEA RFX			No																				15564	0		0	97		135123	18786	92000	15574	15564	9			312	312			8665	2874		92000	8665	2874	0	97		18786	0	9	0	0	0	0
-362987	Firewalls	Access between Staff UAT Range to Oracle DB RAC Cluster - rForex PREPROD	resolved	0	0	0	0	0	Nobody	one.com				2025-09-12 15:12:44	2025-08-13 11:16:42	2025-11-17 12:27:40	2025-11-17 12:28:07		363849, 363850					10.176.8.179, 10.176.8.180			any	10.176.8.180, 10.176.8.179	any	tcp/22, udp/53, tcp/1522, tcp/1624, tcp/1625, tcp/1630, tcp/5353, udp/5353, tcp/6100, tcp/6200, tcp/8888, tcp/9000-65500, udp/9000-65500	any	Allow																													10.176.8.179, 10.176.8.180	any			10.176.8.180, 10.176.8.179	any	tcp/22, udp/53, tcp/1522, tcp/1624, tcp/1625, tcp/1630, tcp/5353, udp/5353, tcp/6100, tcp/6200, tcp/8888, tcp/9000-65500, udp/9000-65500	any	Allow													10.176.8.179-10.176.8.180		10.176.8.179-10.176.8.180		tcp/1522,tcp/8888,tcp/1624,tcp/9000-65500,tcp/1625,udp/9000-65500,tcp/6100,tcp/1630,tcp/6200,tcp/22,udp/5353,tcp/5353,udp/53																																																																												2	2																																																		Intercommunication - rForex DB Node 1 and 2 [Virtual IP] To rForex DB 1 and 2 [Virtual IP]; tcp/22 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.	Intercommunication - rForex DB Node 1 and 2 [Virtual IP] To rForex DB 1 and 2 [Virtual IP]; tcp/22 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.																																							15564	0		0	97		135123	18786	92000	15574	15564	9			312	312			8665	2874		92000	8665	2874	0	97		18786	0	9	0	0	0	0
-
-
+	Source	User	Destination	Application	Service	Action
+1	10.177.238.58	any	10.177.238.58	any	tcp/22	Allow
+	10.177.238.59		10.177.238.59		udp/53	
+					tcp/1522	
+					tcp/1624	
+					tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [NODE IP] To RCLTS DB Node 1 and 2 [NODE IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
+						
+						
+2	10.177.238.60	any	10.177.238.60	any	tcp/22	Allow
+	10.177.238.61		10.177.238.61		udp/53	
+					tcp/1522	
+					tcp/1624	
+					tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [Virtual IP] To RCLTS DB 1 and 2 [Virtual IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
+						
+						
+3	10.177.238.67	any	10.177.238.67	any	tcp/22	Allow
+	10.177.238.68		10.177.238.68		udp/53	
+	10.177.238.69		10.177.238.69		tcp/1522	
+					tcp/1624	
+					tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Intercommunication - RCLTS DB SCAN IPs ; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
+						
+						
+4	10.177.115.63	any	10.177.115.63	any	tcp/22	Allow
+	10.177.115.64		10.177.115.64		udp/53	
+					tcp/1522	
+					tcp/1624	
+					tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [Private IP] To RCLTS DB 1 and 2 [Private IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
+						
+						
+5	10.177.238.60	any	10.177.238.67	any	tcp/22	Allow
+	10.177.238.61		10.177.238.68		udp/53	
+			10.177.238.69		tcp/1522	
+					tcp/1624	
+					tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Between the VIP IPs to SCAN IPs of two node rack setup (Bi-Directional)				
+						
+						
+6	10.177.238.67	any	10.177.238.60	any	tcp/22	Allow
+	10.177.238.68		10.177.238.61		udp/53	
+	10.177.238.69				tcp/1522	
+					tcp/1624	
+					tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Between the SCAN IPs to VIP IPs of two node rack setup (Bi-Directional)				
+						
+						
+7	10.177.238.58	any	10.177.238.60	any	tcp/22	Allow
+	10.177.238.59		10.177.238.61		udp/53	
+			10.177.238.67		tcp/1522	
+			10.177.238.68		tcp/1624	
+			10.177.238.69		tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Between the DB IPs to (VIP and SCAN) IPs of two node rack setup (Bi-Directional)				
+						
+						
+8	10.177.238.60	any	10.177.238.58	any	tcp/22	Allow
+	10.177.238.61		10.177.238.59		udp/53	
+	10.177.238.67				tcp/1522	
+	10.177.238.68				tcp/1624	
+	10.177.238.69				tcp/1625	
+					tcp/1630	
+					tcp/5353	
+					udp/5353	
+					tcp/6100	
+					tcp/6200	
+					tcp/8888	
+					tcp/9000-65500	
+					udp/9000-65500	
+					tcp/49200	
+	source port:	(no value)				
+	Comments:	Between the (VIP and SCAN) IPs and DB IPs of two node rack setup (Bi-Directional)				
+						
+						
+9	10.177.238.60	any	10.177.238.61	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Between the VIP IPs of two node rack setup (Bi-Directional)				
+						
+						
+10	10.177.238.61	any	10.177.238.60	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Between the VIP IPs of two node rack setup (Bi-Directional)				
+						
+						
+11	10.177.238.67	any	10.177.238.68	any	icmp/*	Allow
+			10.177.238.69			
+	source port:	(no value)				
+	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)				
+						
+						
+12	10.177.238.68	any	10.177.238.67	any	icmp/*	Allow
+			10.177.238.69			
+	source port:	(no value)				
+	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)				
+						
+						
+13	10.177.238.69	any	10.177.238.67	any	icmp/*	Allow
+			10.177.238.68			
+	source port:	(no value)				
+	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)				
+						
+						
+14	10.177.238.60	any	10.177.238.67	any	icmp/*	Allow
+	10.177.238.61		10.177.238.68			
+			10.177.238.69			
+	source port:	(no value)				
+	Comments:	Between the VIP IPs to SCAN IPs of two node rack setup (Bi-Directional)				
+						
+						
+15	10.177.238.67	any	10.177.238.60	any	icmp/*	Allow
+	10.177.238.68		10.177.238.61			
+	10.177.238.69					
+	source port:	(no value)				
+	Comments:	Between the SCAN IPs to VIP IPs of two node rack setup (Bi-Directional)				
+						
+						
+16	10.177.115.63	any	10.177.115.64	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Between the Private IPs of two node rack setup (Bi-Directional)				
+						
+						
+17	10.177.115.64	any	10.177.115.63	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Between the Private IPs of two node rack setup (Bi-Directional)				
+						
+						
+18	10.177.238.58	any	10.177.238.59	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Between the DB IPs of two node rack setup (Bi-Directional)				
+						
+						
+19	10.177.238.59	any	10.177.238.58	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Between the DB IPs of two node rack setup (Bi-Directional)				
+						
+						
+20	10.177.238.58-10.177.238.59	any	224.0.0.1	any	tcp/*	Allow
+	10.177.115.63-10.177.115.64		230.0.1.0			
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the Public &Private IPs to Multicast IPs of DB Nodes of RAC setup (Bi-Directional)				
+						
+						
+21	10.177.238.58-10.177.238.59	any	224.0.0.1	any	icmp/*	Allow
+	10.177.115.63-10.177.115.64		230.0.1.0			
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the Public &Private IPs to Multicast IPs of DB Nodes of RAC setup (Bi-Directional) for health checks				
+						
+						
+22	224.0.0.1	any	10.177.238.58-10.177.238.59	any	tcp/*	Allow
+	230.0.1.0		10.177.115.63-10.177.115.64			
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the Multicast Ips and Public &Private IPs of DB Nodes of RAC setup (Bi-Directional)				
+						
+						
+23	224.0.0.1	any	10.177.238.58-10.177.238.59	any	icmp/*	Allow
+	230.0.1.0		10.177.115.63-10.177.115.64			
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the Multicast Ips and Public &Private IPs of DB Nodes of RAC setup (Bi-Directional) for health checks				
+						
+						
+24	10.177.115.63-10.177.115.64	any	169.254.0.0/16	any	tcp/*	Allow
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the Private IPs to All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional)				
+						
+						
+25	10.177.115.63-10.177.115.64	any	169.254.0.0/16	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the Private IPs to All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) for health check				
+						
+						
+26	169.254.0.0/16	any	10.177.115.63-10.177.115.64	any	tcp/*	Allow
+	source port:	(no value)				
+	Comments:	Any-Any Rule between All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) to Private Ips				
+						
+						
+27	169.254.0.0/16	any	10.177.115.63-10.177.115.64	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Any-Any Rule between All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) to Private Ips for health checks				
+						
+						
+28	169.254.0.0/16	any	169.254.0.0/16	any	tcp/*	Allow
+	source port:	(no value)				
+	Comments:	Any-Any Rule among All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional)				
+						
+						
+29	169.254.0.0/16	any	169.254.0.0/16	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	Any-Any Rule among All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) for health checks				
+						
+						
+30	10.177.238.60	any	10.177.238.60	any	tcp/1625	Allow
+	10.177.238.61		10.177.238.61			
+	10.177.238.58		10.177.238.58			
+	10.177.238.59		10.177.238.59			
+	source port:	(no value)				
+	Comments:	Oracle server communication between Public IP, VIP - bi-directional				
+						
+						
+31	10.177.238.58-10.177.238.59	any	10.177.238.60-10.177.238.61	any	icmp/*	Allow
+			10.177.238.67-10.177.238.69			
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the PUBLIC IPs to (VIP and SCAN) IPs of DB Nodes of RAC setup (Bi-Directional)				
+						
+						
+32	10.177.238.60-10.177.238.61	any	10.177.238.58-10.177.238.59	any	icmp/*	Allow
+	10.177.238.67-10.177.238.69					
+	source port:	(no value)				
+	Comments:	Any-Any Rule between the PUBLIC IPs to (VIP and SCAN) IPs of DB Nodes of RAC setup (Bi-Directional)				
+						
+						
+33	10.177.238.58-10.177.238.59	any	10.177.238.1	any	tcp/*	Allow
+	source port:	(no value)				
+	Comments:	Any Any rules between access from Public IPs to Default Gateway of Public IP				
+						
+						
+34	10.177.238.58-10.177.238.59	any	10.177.238.1	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	ICMP access from Public IPs to Default Gateway of Public IP				
+						
+						
+35	10.177.115.63-10.177.115.64	any	10.177.238.1	any	tcp/*	Allow
+	source port:	(no value)				
+	Comments:	Any Any Rule between access from Private IPs to Default Gateway of Public IP				
+						
+						
+36	10.177.115.63-10.177.115.64	any	10.177.238.1	any	icmp/*	Allow
+	source port:	(no value)				
+	Comments:	ICMP access from Private IPs to Default Gateway of Public IP				
+						
+						
+37	10.177.238.0	any	224.0.0.1	any	tcp/*	Allow
+	10.177.114.0		230.0.1.0			
+	source port:	(no value)				
+	Comments:	Bi-directional multicast discovery between live DB Nodes				
+						
+						
+38	10.177.238.0	any	224.0.0.1	any	icmp/*	Allow
+	10.177.114.0		230.0.1.0			
+	source port:	(no value)				
+	Comments:	Network health checks and node pings over multicast addresses				
+						
+						
+39	224.0.0.1	any	10.177.238.0	any	tcp/*	Allow
+	230.0.1.0		10.177.114.0			
+	source port:	(no value)				
+	Comments:	Bi-directional multicast discovery between live DB Nodes				
+						
+						
+40	224.0.0.1	any	10.177.238.0	any	icmp/*	Allow
+	230.0.1.0		10.177.114.0			
+	source port:	(no value)				
+	Comments:	Network health checks and node pings over multicast addresses				
+						
+						
+41	10.177.238.0	any	 169.254.0.0 	any	tcp/*	Allow
+	10.177.114.0					
+	source port:	(no value)				
+	Comments:	Interconnect failover routing via Oracle Highly Availble IP (HAIP)				
+						
+						
+42	10.177.238.0	any	169.254.0.0	any	icmp/*	Allow
+	10.177.114.0					
+	source port:	(no value)				
+	Comments:	HAIP interface keepalive checking and internal heartbeat verification				
+						
+						
+43	10.30.129.33	any	10.177.238.58	any	tcp/1625	Allow
+	10.30.129.36		10.177.238.59		tcp/1645	
+	10.30.129.34		10.177.238.60		tcp/49200	
+	10.30.129.111		10.177.238.61			
+	10.30.129.106		10.177.238.67			
+			10.177.238.68			
+			10.177.238.69			
+						
+						
