@@ -1,6 +1,534 @@
-Source	User	Destination	Application	Service	Action	
-1	10.57.6.29	any	10.57.6.29	any		Allow
-	10.57.6.30		10.57.6.30		udp/53	
+S.No	Source	User	Destination	Application	Service	Action	
+1	10.57.6.29	any	10.57.6.29	any		Allow	
+	10.57.6.30		10.57.6.30		udp/53		
+							
+					tcp/1624		
+					tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [NODE IP] To RCLTS DB Node 1 and 2 [NODE IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.					
+							
+							
+2	10.57.6.31	any	10.57.6.31	any		Allow	
+	10.57.6.32		10.57.6.32		udp/53		
+							
+					tcp/1624		
+					tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [Virtual IP] To RCLTS DB 1 and 2 [Virtual IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.					
+							
+							
+3	10.57.6.33	any	10.57.6.33	any		Allow	
+	10.57.6.34		10.57.6.34		udp/53		
+	10.57.6.35		10.57.6.35				
+					tcp/1624		
+					tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Intercommunication - RCLTS DB SCAN IPs ; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.					
+							
+							
+4	172.0.12.161	any	172.0.12.161	any		Allow	
+	172.0.12.162		172.0.12.162		udp/53		
+							
+					tcp/1624		
+					tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [Private IP] To RCLTS DB 1 and 2 [Private IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.					
+							
+							
+5	10.57.6.31	any	10.57.6.33	any		Allow	
+	10.57.6.32		10.57.6.34		udp/53		
+			10.57.6.35				
+					tcp/1624		
+					tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Between the VIP IPs to SCAN IPs of two node rack setup (Bi-Directional)					
+							
+							
+6	10.57.6.33	any	10.57.6.31	any		Allow	
+	10.57.6.34		10.57.6.32		udp/53		
+	10.57.6.35						
+					tcp/1624		
+					tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Between the SCAN IPs to VIP IPs of two node rack setup (Bi-Directional)					
+							
+							
+7	10.57.6.29	any	10.57.6.31	any		Allow	
+	10.57.6.30		10.57.6.32		udp/53		
+			10.57.6.33				
+			10.57.6.34		tcp/1624		
+			10.57.6.35		tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Between the DB IPs to (VIP and SCAN) IPs of two node rack setup (Bi-Directional)					
+							
+							
+8	10.57.6.31	any	10.57.6.29	any		Allow	
+	10.57.6.32		10.57.6.30		udp/53		
+	10.57.6.33						
+	10.57.6.34				tcp/1624		
+	10.57.6.35				tcp/1625		
+					tcp/1630		
+					tcp/5353		
+					udp/5353		
+					tcp/6100		
+					tcp/6200		
+					tcp/8888		
+					tcp/9000-65500		
+					udp/9000-65500		
+					tcp/49200		
+	source port:	(no value)					
+	Comments:	Between the (VIP and SCAN) IPs and DB IPs of two node rack setup (Bi-Directional)					
+							
+							
+9	10.57.6.31	any	10.57.6.32	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Between the VIP IPs of two node rack setup (Bi-Directional)					
+							
+							
+10	10.57.6.32	any	10.57.6.31	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Between the VIP IPs of two node rack setup (Bi-Directional)					
+							
+							
+11	10.57.6.33	any	10.57.6.34	any	icmp/*	Allow	
+			10.57.6.35				
+	source port:	(no value)					
+	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)					
+							
+							
+12	10.57.6.34	any	10.57.6.33	any	icmp/*	Allow	
+			10.57.6.35				
+	source port:	(no value)					
+	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)					
+							
+							
+13	10.57.6.35	any	10.57.6.33	any	icmp/*	Allow	
+			10.57.6.34				
+	source port:	(no value)					
+	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)					
+							
+							
+14	10.57.6.31	any	10.57.6.33	any	icmp/*	Allow	
+	10.57.6.32		10.57.6.34				
+			10.57.6.35				
+	source port:	(no value)					
+	Comments:	Between the VIP IPs to SCAN IPs of two node rack setup (Bi-Directional)					
+							
+							
+15	10.57.6.33	any	10.57.6.31	any	icmp/*	Allow	
+	10.57.6.34		10.57.6.32				
+	10.57.6.35						
+	source port:	(no value)					
+	Comments:	Between the SCAN IPs to VIP IPs of two node rack setup (Bi-Directional)					
+							
+							
+16	172.0.12.161	any	172.0.12.162	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Between the Private IPs of two node rack setup (Bi-Directional)					
+							
+							
+17	172.0.12.162	any	172.0.12.161	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Between the Private IPs of two node rack setup (Bi-Directional)					
+							
+							
+18	10.57.6.29	any	10.57.6.30	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Between the DB IPs of two node rack setup (Bi-Directional)					
+							
+							
+19	10.57.6.30	any	10.57.6.29	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Between the DB IPs of two node rack setup (Bi-Directional)					
+							
+							
+20	10.57.6.29-10.57.6.30	any	224.0.0.1	any	tcp/*	Allow	
+	172.0.12.161-172.0.12.162		230.0.1.0				
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the Public &Private IPs to Multicast IPs of DB Nodes of RAC setup (Bi-Directional)					
+							
+							
+21	10.57.6.29-10.57.6.30	any	224.0.0.1	any	icmp/*	Allow	
+	172.0.12.161-172.0.12.162		230.0.1.0				
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the Public &Private IPs to Multicast IPs of DB Nodes of RAC setup (Bi-Directional) for health checks					
+							
+							
+22	224.0.0.1	any	10.57.6.29-10.57.6.30	any	tcp/*	Allow	
+	230.0.1.0		172.0.12.161-172.0.12.162				
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the Multicast Ips and Public &Private IPs of DB Nodes of RAC setup (Bi-Directional)					
+							
+							
+23	224.0.0.1	any	10.57.6.29-10.57.6.30	any	icmp/*	Allow	
+	230.0.1.0		172.0.12.161-172.0.12.162				
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the Multicast Ips and Public &Private IPs of DB Nodes of RAC setup (Bi-Directional) for health checks					
+							
+							
+24	172.0.12.161-172.0.12.162	any	169.254.0.0/16	any	tcp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the Private IPs to All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional)					
+							
+							
+25	172.0.12.161-172.0.12.162	any	169.254.0.0/16	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the Private IPs to All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) for health check					
+							
+							
+26	169.254.0.0/16	any	172.0.12.161-172.0.12.162	any	tcp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any-Any Rule between All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) to Private Ips					
+							
+							
+27	169.254.0.0/16	any	172.0.12.161-172.0.12.162	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any-Any Rule between All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) to Private Ips for health checks					
+							
+							
+28	169.254.0.0/16	any	169.254.0.0/16	any	tcp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any-Any Rule among All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional)					
+							
+							
+29	169.254.0.0/16	any	169.254.0.0/16	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any-Any Rule among All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) for health checks					
+							
+							
+30	10.57.6.31	any	10.57.6.31	any	tcp/1625	Allow	
+	10.57.6.32		10.57.6.32				
+	10.57.6.29		10.57.6.29				
+	10.57.6.30		10.57.6.30				
+	source port:	(no value)					
+	Comments:	Oracle server communication between Public IP, VIP - bi-directional					
+							
+							
+31	10.57.6.29-10.57.6.30	any	10.57.6.31-10.57.6.32	any	icmp/*	Allow	
+			10.57.6.33-10.57.6.35				
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the PUBLIC IPs to (VIP and SCAN) IPs of DB Nodes of RAC setup (Bi-Directional)					
+							
+							
+32	10.57.6.31-10.57.6.32	any	10.57.6.29-10.57.6.30	any	icmp/*	Allow	
+	10.57.6.33-10.57.6.35						
+	source port:	(no value)					
+	Comments:	Any-Any Rule between the PUBLIC IPs to (VIP and SCAN) IPs of DB Nodes of RAC setup (Bi-Directional)					
+							
+							
+33	10.57.6.29-10.57.6.30	any	10.57.4.1	any	tcp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any Any rules between access from Public IPs to Default Gateway of Public IP					
+							
+							
+34	10.57.6.29-10.57.6.30	any	10.57.4.1	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	ICMP access from Public IPs to Default Gateway of Public IP					
+							
+							
+35	172.0.12.161-172.0.12.162	any	10.57.4.1	any	tcp/*	Allow	
+	source port:	(no value)					
+	Comments:	Any Any Rule between access from Private IPs to Default Gateway of Public IP					
+							
+							
+36	172.0.12.161-172.0.12.162	any	10.57.4.1	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	ICMP access from Private IPs to Default Gateway of Public IP					
+							
+							
+37	10.57.4.0	any	224.0.0.1	any	tcp/*	Allow	
+	172.0.12.0		230.0.1.0				
+	source port:	(no value)					
+	Comments:	Bi-directional multicast discovery between live DB Nodes					
+							
+							
+38	10.57.4.0	any	224.0.0.1	any	icmp/*	Allow	
+	172.0.12.0		230.0.1.0				
+	source port:	(no value)					
+	Comments:	Network health checks and node pings over multicast addresses					
+							
+							
+39	224.0.0.1	any	10.57.4.0	any	tcp/*	Allow	
+	230.0.1.0		172.0.12.0				
+	source port:	(no value)					
+	Comments:	Bi-directional multicast discovery between live DB Nodes					
+							
+							
+40	224.0.0.1	any	10.57.4.0	any	icmp/*	Allow	
+	230.0.1.0		172.0.12.0				
+	source port:	(no value)					
+	Comments:	Network health checks and node pings over multicast addresses					
+							
+							
+41	10.57.4.0	any	 169.254.0.0 	any	tcp/*	Allow	
+	172.0.12.0						
+	source port:	(no value)					
+	Comments:	Interconnect failover routing via Oracle Highly Availble IP (HAIP)					
+							
+							
+42	10.57.4.0	any	169.254.0.0	any	icmp/*	Allow	
+	172.0.12.0						
+	source port:	(no value)					
+	Comments:	HAIP interface keepalive checking and internal heartbeat verification					
+							
+							
+43	"10.30.129.34
+10.30.131.24
+10.30.131.25
+10.30.129.111
+10.30.129.106
+10.30.129.21
+10.30.129.113
+10.30.129.36
+10.30.129.49"	any	10.57.6.33	any		Allow	
+			10.57.6.34		tcp/1624		
+			10.57.6.35		tcp/1625		
+			10.57.6.31		tcp/49200		
+			10.57.6.32				
+			10.57.6.29				
+			10.57.6.30				
+	source port:	(no value)					
+	Comments:	Access between IDEA PROD Desktop to Oracle RAC. tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster). Connection flows through SCAN IPS(10.57.6.33,10.57.6.34,10.57.6.35), then through VIP (10.57.6.31,10.57.6.32) and then to NODE IP (10.57.6.29,10.57.6.30) through above mentioned ports					
+							
+							
+44	"10.30.129.34
+10.30.131.24
+10.30.131.25
+10.30.129.111
+10.30.129.106
+10.30.129.21
+10.30.129.113
+10.30.129.36
+10.30.129.49"	any	10.57.6.33	any	tcp/49200	Allow	
+			10.57.6.34				
+			10.57.6.35				
+			10.57.6.31				
+			10.57.6.32				
+			10.57.6.29				
+			10.57.6.30				
+	source port:	(no value)					
+	Comments:	SSH Login from PROD Desktop to clusters from ARCON-PIMS for installation/maintenance					
+							
+							
+45	"10.57.41.59
+10.57.41.60
+10.57.41.61   10.177.229.247
+10.177.229.248
+10.177.229.249"	any	10.57.6.33	any		Allow	
+			10.57.6.34		tcp/1624		
+			10.57.6.35		tcp/1625		
+			10.57.6.31				
+			10.57.6.32				
+			10.57.6.29				
+			10.57.6.30				
+	source port:	(no value)					
+	Comments:	Access between RCLTS 2.0  PR/DR Cluster to Oracle RAC. tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster). Connection flows through SCAN IPS(10.57.6.33,10.57.6.34,10.57.6.35), then through VIP (10.57.6.31,10.57.6.32) and then to NODE IP (10.57.6.29,10.57.6.30) through above mentioned ports					
+46	198.18.4.85	any	10.177.200.224	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between PR Backhaul-1 to DR Backhaul-1 Oracle DB RAC - 1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+47	10.177.200.224	any	198.18.4.85	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between DR Backhaul-1 to PR Backhaul-1 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+48	198.18.4.86	any	10.177.200.225	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between PR Backhaul-2 to DR Backhaul-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+49	10.177.200.225	any	198.18.4.86	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between DR Backhaul-2 to PR Backhaul-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+50	10.57.6.29	any	10.177.198.219	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between PR Node-1 to DR Node-1 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+51	10.177.198.219	any	10.57.6.29	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between DR Node-1 to PR Node-1 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+52	10.57.6.30	any	10.177.198.220	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between PR Node-2 to DR Node-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+53	10.177.198.220	any	10.57.6.30	any		Allow	
+					tcp/1624		
+					tcp/1625		
+					tcp/1626		
+					tcp/1526		
+					tcp/1630		
+	source port:	(no value)					
+	Comments:	Communication between DR Node-2 to PR Node-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager					
+							
+54	198.18.4.85	any	10.177.200.224	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between PR Backhaul-1 to DR Backhaul-1					
+							
+							
+55	10.177.200.224	any	198.18.4.85	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between DR Backhaul-1 to PR Backhaul-1					
+							
+56	198.18.4.86	any	10.177.200.225	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between PR Backhaul-2 to DR Backhaul-2					
+							
+57	10.177.200.225	any	198.18.4.86	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between DR Backhaul-2 to PR Backhaul-2					
+							
+58	10.57.6.29	any	10.177.198.219	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between PR Node-1 to DR Node-1					
+							
+59	10.177.198.219	any	10.57.6.29	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between DR Node-1 to PR Node-1					
+							
+60	10.57.6.30	any	10.177.198.220	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between PR Node-2 to DR Node-2					
+							
+61	10.177.198.220	any	10.57.6.30	any	icmp/*	Allow	
+	source port:	(no value)					
+	Comments:	Communication between DR Node-2 to PR Node-2 Oracle					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+S.No	Source	User	Destination	Application	Service	Action
+1	10.177.198.219	any	10.177.198.219	any		Allow
+	10.177.198.220		10.177.198.220		udp/53	
 						
 					tcp/1624	
 					tcp/1625	
@@ -17,8 +545,8 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [NODE IP] To RCLTS DB Node 1 and 2 [NODE IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
 						
 						
-2	10.57.6.31	any	10.57.6.31	any		Allow
-	10.57.6.32		10.57.6.32		udp/53	
+2	10.177.198.221	any	10.177.198.221	any		Allow
+	10.177.198.222		10.177.198.222		udp/53	
 						
 					tcp/1624	
 					tcp/1625	
@@ -35,9 +563,9 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [Virtual IP] To RCLTS DB 1 and 2 [Virtual IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
 						
 						
-3	10.57.6.33	any	10.57.6.33	any		Allow
-	10.57.6.34		10.57.6.34		udp/53	
-	10.57.6.35		10.57.6.35			
+3	10.177.198.223	any	10.177.198.223	any		Allow
+	10.177.198.224		10.177.198.224		udp/53	
+	10.177.198.225		10.177.198.225			
 					tcp/1624	
 					tcp/1625	
 					tcp/1630	
@@ -53,8 +581,8 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Intercommunication - RCLTS DB SCAN IPs ; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
 						
 						
-4	172.0.12.161	any	172.0.12.161	any		Allow
-	172.0.12.162		172.0.12.162		udp/53	
+4	100.124.10.49	any	100.124.10.49	any		Allow
+	100.124.10.50		100.124.10.50		udp/53	
 						
 					tcp/1624	
 					tcp/1625	
@@ -71,9 +599,9 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Intercommunication - RCLTS DB Node 1 and 2 [Private IP] To RCLTS DB 1 and 2 [Private IP]; tcp/22,49200 - SSH, udp/53 - Oracle Grid Naming Service (GNSD), tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster), tcp/1630 - Oracle Connection Manager, tcp/5353 and udp/5353 - Multicast Domain Name Service (mDNS), tcp/6100 and tcp/6200 - Oracle Notification Services (ONS), tcp/8888 - Quality of Management Service (QOMS) Server, tcp/9000-65500 and udp/9000-65500 - Dynamic Ports i.e., dynamic ports are alloted while installation as we dont have any manual control on it.				
 						
 						
-5	10.57.6.31	any	10.57.6.33	any		Allow
-	10.57.6.32		10.57.6.34		udp/53	
-			10.57.6.35			
+5	10.177.198.221	any	10.177.198.223	any		Allow
+	10.177.198.222		10.177.198.224		udp/53	
+			10.177.198.225			
 					tcp/1624	
 					tcp/1625	
 					tcp/1630	
@@ -89,9 +617,9 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Between the VIP IPs to SCAN IPs of two node rack setup (Bi-Directional)				
 						
 						
-6	10.57.6.33	any	10.57.6.31	any		Allow
-	10.57.6.34		10.57.6.32		udp/53	
-	10.57.6.35					
+6	10.177.198.223	any	10.177.198.221	any		Allow
+	10.177.198.224		10.177.198.222		udp/53	
+	10.177.198.225					
 					tcp/1624	
 					tcp/1625	
 					tcp/1630	
@@ -107,11 +635,11 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Between the SCAN IPs to VIP IPs of two node rack setup (Bi-Directional)				
 						
 						
-7	10.57.6.29	any	10.57.6.31	any		Allow
-	10.57.6.30		10.57.6.32		udp/53	
-			10.57.6.33			
-			10.57.6.34		tcp/1624	
-			10.57.6.35		tcp/1625	
+7	10.177.198.219	any	10.177.198.221	any		Allow
+	10.177.198.220		10.177.198.222		udp/53	
+			10.177.198.223			
+			10.177.198.224		tcp/1624	
+			10.177.198.225		tcp/1625	
 					tcp/1630	
 					tcp/5353	
 					udp/5353	
@@ -125,11 +653,11 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Between the DB IPs to (VIP and SCAN) IPs of two node rack setup (Bi-Directional)				
 						
 						
-8	10.57.6.31	any	10.57.6.29	any		Allow
-	10.57.6.32		10.57.6.30		udp/53	
-	10.57.6.33					
-	10.57.6.34				tcp/1624	
-	10.57.6.35				tcp/1625	
+8	10.177.198.221	any	10.177.198.219	any		Allow
+	10.177.198.222		10.177.198.220		udp/53	
+	10.177.198.223					
+	10.177.198.224				tcp/1624	
+	10.177.198.225				tcp/1625	
 					tcp/1630	
 					tcp/5353	
 					udp/5353	
@@ -143,108 +671,108 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Between the (VIP and SCAN) IPs and DB IPs of two node rack setup (Bi-Directional)				
 						
 						
-9	10.57.6.31	any	10.57.6.32	any	icmp/*	Allow
+9	10.177.198.221	any	10.177.198.222	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Between the VIP IPs of two node rack setup (Bi-Directional)				
 						
 						
-10	10.57.6.32	any	10.57.6.31	any	icmp/*	Allow
+10	10.177.198.222	any	10.177.198.221	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Between the VIP IPs of two node rack setup (Bi-Directional)				
 						
 						
-11	10.57.6.33	any	10.57.6.34	any	icmp/*	Allow
-			10.57.6.35			
+11	10.177.198.223	any	10.177.198.224	any	icmp/*	Allow
+			10.177.198.225			
 	source port:	(no value)				
 	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)				
 						
 						
-12	10.57.6.34	any	10.57.6.33	any	icmp/*	Allow
-			10.57.6.35			
+12	10.177.198.224	any	10.177.198.223	any	icmp/*	Allow
+			10.177.198.225			
 	source port:	(no value)				
 	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)				
 						
 						
-13	10.57.6.35	any	10.57.6.33	any	icmp/*	Allow
-			10.57.6.34			
+13	10.177.198.225	any	10.177.198.223	any	icmp/*	Allow
+			10.177.198.224			
 	source port:	(no value)				
 	Comments:	Between the SCAN IPs of two node rack setup (Bi-Directional)				
 						
 						
-14	10.57.6.31	any	10.57.6.33	any	icmp/*	Allow
-	10.57.6.32		10.57.6.34			
-			10.57.6.35			
+14	10.177.198.221	any	10.177.198.223	any	icmp/*	Allow
+	10.177.198.222		10.177.198.224			
+			10.177.198.225			
 	source port:	(no value)				
 	Comments:	Between the VIP IPs to SCAN IPs of two node rack setup (Bi-Directional)				
 						
 						
-15	10.57.6.33	any	10.57.6.31	any	icmp/*	Allow
-	10.57.6.34		10.57.6.32			
-	10.57.6.35					
+15	10.177.198.223	any	10.177.198.221	any	icmp/*	Allow
+	10.177.198.224		10.177.198.222			
+	10.177.198.225					
 	source port:	(no value)				
 	Comments:	Between the SCAN IPs to VIP IPs of two node rack setup (Bi-Directional)				
 						
 						
-16	172.0.12.161	any	172.0.12.162	any	icmp/*	Allow
+16	100.124.10.49	any	100.124.10.50	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Between the Private IPs of two node rack setup (Bi-Directional)				
 						
 						
-17	172.0.12.162	any	172.0.12.161	any	icmp/*	Allow
+17	100.124.10.50	any	100.124.10.49	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Between the Private IPs of two node rack setup (Bi-Directional)				
 						
 						
-18	10.57.6.29	any	10.57.6.30	any	icmp/*	Allow
+18	10.177.198.219	any	10.177.198.220	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Between the DB IPs of two node rack setup (Bi-Directional)				
 						
 						
-19	10.57.6.30	any	10.57.6.29	any	icmp/*	Allow
+19	10.177.198.220	any	10.177.198.219	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Between the DB IPs of two node rack setup (Bi-Directional)				
 						
 						
-20	10.57.6.29-10.57.6.30	any	224.0.0.1	any	tcp/*	Allow
-	172.0.12.161-172.0.12.162		230.0.1.0			
+20	10.177.198.219-10.177.198.220	any	224.0.0.1	any	tcp/*	Allow
+	100.124.10.49-100.124.10.50		230.0.1.0			
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the Public &Private IPs to Multicast IPs of DB Nodes of RAC setup (Bi-Directional)				
 						
 						
-21	10.57.6.29-10.57.6.30	any	224.0.0.1	any	icmp/*	Allow
-	172.0.12.161-172.0.12.162		230.0.1.0			
+21	10.177.198.219-10.177.198.220	any	224.0.0.1	any	icmp/*	Allow
+	100.124.10.49-100.124.10.50		230.0.1.0			
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the Public &Private IPs to Multicast IPs of DB Nodes of RAC setup (Bi-Directional) for health checks				
 						
 						
-22	224.0.0.1	any	10.57.6.29-10.57.6.30	any	tcp/*	Allow
-	230.0.1.0		172.0.12.161-172.0.12.162			
+22	224.0.0.1	any	10.177.198.219-10.177.198.220	any	tcp/*	Allow
+	230.0.1.0		100.124.10.49-100.124.10.50			
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the Multicast Ips and Public &Private IPs of DB Nodes of RAC setup (Bi-Directional)				
 						
 						
-23	224.0.0.1	any	10.57.6.29-10.57.6.30	any	icmp/*	Allow
-	230.0.1.0		172.0.12.161-172.0.12.162			
+23	224.0.0.1	any	10.177.198.219-10.177.198.220	any	icmp/*	Allow
+	230.0.1.0		100.124.10.49-100.124.10.50			
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the Multicast Ips and Public &Private IPs of DB Nodes of RAC setup (Bi-Directional) for health checks				
 						
 						
-24	172.0.12.161-172.0.12.162	any	169.254.0.0/16	any	tcp/*	Allow
+24	100.124.10.49-100.124.10.50	any	169.254.0.0/16	any	tcp/*	Allow
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the Private IPs to All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional)				
 						
 						
-25	172.0.12.161-172.0.12.162	any	169.254.0.0/16	any	icmp/*	Allow
+25	100.124.10.49-100.124.10.50	any	169.254.0.0/16	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the Private IPs to All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) for health check				
 						
 						
-26	169.254.0.0/16	any	172.0.12.161-172.0.12.162	any	tcp/*	Allow
+26	169.254.0.0/16	any	100.124.10.49-100.124.10.50	any	tcp/*	Allow
 	source port:	(no value)				
 	Comments:	Any-Any Rule between All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) to Private Ips				
 						
 						
-27	169.254.0.0/16	any	172.0.12.161-172.0.12.162	any	icmp/*	Allow
+27	169.254.0.0/16	any	100.124.10.49-100.124.10.50	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	Any-Any Rule between All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) to Private Ips for health checks				
 						
@@ -259,82 +787,85 @@ Source	User	Destination	Application	Service	Action
 	Comments:	Any-Any Rule among All IPs in subnet 169.254.X.X (Mask: 255.255.0.0) (Bi-Directional) for health checks				
 						
 						
-30	10.57.6.31	any	10.57.6.31	any	tcp/1625	Allow
-	10.57.6.32		10.57.6.32			
-	10.57.6.29		10.57.6.29			
-	10.57.6.30		10.57.6.30			
+30	10.177.198.221	any	10.177.198.221	any	tcp/1625	Allow
+	10.177.198.222		10.177.198.222			
+	10.177.198.219		10.177.198.219			
+	10.177.198.220		10.177.198.220			
 	source port:	(no value)				
 	Comments:	Oracle server communication between Public IP, VIP - bi-directional				
 						
 						
-31	10.57.6.29-10.57.6.30	any	10.57.6.31-10.57.6.32	any	icmp/*	Allow
-			10.57.6.33-10.57.6.35			
+31	10.177.198.219-10.177.198.220	any	10.177.198.221-10.177.198.222	any	icmp/*	Allow
+			10.177.198.223-10.177.198.225			
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the PUBLIC IPs to (VIP and SCAN) IPs of DB Nodes of RAC setup (Bi-Directional)				
 						
 						
-32	10.57.6.31-10.57.6.32	any	10.57.6.29-10.57.6.30	any	icmp/*	Allow
-	10.57.6.33-10.57.6.35					
+32	10.177.198.221-10.177.198.222	any	10.177.198.219-10.177.198.220	any	icmp/*	Allow
+	10.177.198.223-10.177.198.225					
 	source port:	(no value)				
 	Comments:	Any-Any Rule between the PUBLIC IPs to (VIP and SCAN) IPs of DB Nodes of RAC setup (Bi-Directional)				
 						
 						
-33	10.57.6.29-10.57.6.30	any	10.57.4.1	any	tcp/*	Allow
+33	10.177.198.219-10.177.198.220	any	10.177.196.1	any	tcp/*	Allow
 	source port:	(no value)				
 	Comments:	Any Any rules between access from Public IPs to Default Gateway of Public IP				
 						
 						
-34	10.57.6.29-10.57.6.30	any	10.57.4.1	any	icmp/*	Allow
+34	10.177.198.219-10.177.198.220	any	10.177.196.1	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	ICMP access from Public IPs to Default Gateway of Public IP				
 						
 						
-35	172.0.12.161-172.0.12.162	any	10.57.4.1	any	tcp/*	Allow
+35	100.124.10.49-100.124.10.50	any	10.177.196.1	any	tcp/*	Allow
 	source port:	(no value)				
 	Comments:	Any Any Rule between access from Private IPs to Default Gateway of Public IP				
 						
 						
-36	172.0.12.161-172.0.12.162	any	10.57.4.1	any	icmp/*	Allow
+36	100.124.10.49-100.124.10.50	any	10.177.196.1	any	icmp/*	Allow
 	source port:	(no value)				
 	Comments:	ICMP access from Private IPs to Default Gateway of Public IP				
 						
 						
-37	10.57.4.0	any	224.0.0.1	any	tcp/*	Allow
-	172.0.12.0		230.0.1.0			
+37	10.177.196.0	any	224.0.0.1	any	tcp/*	Allow
+	100.124.10.0		230.0.1.0			
 	source port:	(no value)				
 	Comments:	Bi-directional multicast discovery between live DB Nodes				
 						
 						
-38	10.57.4.0	any	224.0.0.1	any	icmp/*	Allow
-	172.0.12.0		230.0.1.0			
+38	10.177.196.0	any	224.0.0.1	any	icmp/*	Allow
+	100.124.10.0		230.0.1.0			
 	source port:	(no value)				
 	Comments:	Network health checks and node pings over multicast addresses				
 						
 						
-39	224.0.0.1	any	10.57.4.0	any	tcp/*	Allow
-	230.0.1.0		172.0.12.0			
+39	224.0.0.1	any	10.177.196.0	any	tcp/*	Allow
+	230.0.1.0		100.124.10.0			
 	source port:	(no value)				
 	Comments:	Bi-directional multicast discovery between live DB Nodes				
 						
 						
-40	224.0.0.1	any	10.57.4.0	any	icmp/*	Allow
-	230.0.1.0		172.0.12.0			
+40	224.0.0.1	any	10.177.196.0	any	icmp/*	Allow
+	230.0.1.0		100.124.10.0			
 	source port:	(no value)				
 	Comments:	Network health checks and node pings over multicast addresses				
 						
 						
-41	10.57.4.0	any	 169.254.0.0 	any	tcp/*	Allow
-	172.0.12.0					
+41	10.177.196.0	any	 169.254.0.0 	any	tcp/*	Allow
+	100.124.10.0					
 	source port:	(no value)				
 	Comments:	Interconnect failover routing via Oracle Highly Availble IP (HAIP)				
 						
 						
-42	10.57.4.0	any	169.254.0.0	any	icmp/*	Allow
-	172.0.12.0					
+42	10.177.196.0	any	169.254.0.0	any	icmp/*	Allow
+	100.124.10.0					
 	source port:	(no value)				
 	Comments:	HAIP interface keepalive checking and internal heartbeat verification				
 						
 						
+						
+source port:	(no value)					
+	Comments:	Access between IDEA UAT Desktop to RCLTS DB Server for installation setup				
 43	"10.30.129.34
 10.30.131.24
 10.30.131.25
@@ -343,15 +874,15 @@ Source	User	Destination	Application	Service	Action
 10.30.129.21
 10.30.129.113
 10.30.129.36
-10.30.129.49"	any	10.57.6.33	any		Allow
-			10.57.6.34		tcp/1624	
-			10.57.6.35		tcp/1625	
-			10.57.6.31		tcp/49200	
-			10.57.6.32			
-			10.57.6.29			
-			10.57.6.30			
+10.30.129.49"	any	10.177.198.223	any		Allow
+			10.177.198.224		tcp/1624	
+			10.177.198.225		tcp/1625	
+			10.177.198.221			
+			10.177.198.222			
+			10.177.198.219			
+			10.177.198.220			
 	source port:	(no value)				
-	Comments:	Access between IDEA PROD Desktop to Oracle RAC. tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster). Connection flows through SCAN IPS(10.57.6.33,10.57.6.34,10.57.6.35), then through VIP (10.57.6.31,10.57.6.32) and then to NODE IP (10.57.6.29,10.57.6.30) through above mentioned ports				
+	Comments:	Access between IDEA PROD Desktop to Oracle RAC. tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster). Connection flows through SCAN IPS(10.177.198.223,10.177.198.224,10.177.198.225), then through VIP (10.177.198.221,10.177.198.222) and then to NODE IP (10.177.198.219,10.177.198.220) through above mentioned ports				
 						
 						
 44	"10.30.129.34
@@ -362,135 +893,51 @@ Source	User	Destination	Application	Service	Action
 10.30.129.21
 10.30.129.113
 10.30.129.36
-10.30.129.49"	any	10.57.6.33	any	tcp/49200	Allow
-			10.57.6.34			
-			10.57.6.35			
-			10.57.6.31			
-			10.57.6.32			
-			10.57.6.29			
-			10.57.6.30			
+10.30.129.49"	any	10.177.198.223	any	tcp/49200	Allow
+			10.177.198.224			
+			10.177.198.225			
+			10.177.198.221			
+			10.177.198.222			
+			10.177.198.219			
+			10.177.198.220			
 	source port:	(no value)				
 	Comments:	SSH Login from PROD Desktop to clusters from ARCON-PIMS for installation/maintenance				
 						
 						
 45	"10.57.41.59
 10.57.41.60
-10.57.41.61   10.177.229.247
+10.57.41.61"	any	10.177.198.223	any		Allow
+	"10.177.229.247
 10.177.229.248
-10.177.229.249"	any	10.57.6.33	any		Allow
-			10.57.6.34		tcp/1624	
-			10.57.6.35		tcp/1625	
-			10.57.6.31			
-			10.57.6.32			
-			10.57.6.29			
-			10.57.6.30			
+10.177.229.249"		10.177.198.224		tcp/1624	
+			10.177.198.225		tcp/1625	
+			10.177.198.221			
+			10.177.198.222			
+			10.177.198.219			
+			10.177.198.220			
 	source port:	(no value)				
-	Comments:	Access between RCLTS 2.0  PR/DR Cluster to Oracle RAC. tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster). Connection flows through SCAN IPS(10.57.6.33,10.57.6.34,10.57.6.35), then through VIP (10.57.6.31,10.57.6.32) and then to NODE IP (10.57.6.29,10.57.6.30) through above mentioned ports				
-						
-						
-						
-Source	User	Destination	Application	Service	Action	
-46	198.18.4.85	any	10.177.200.224	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between PR Backhaul-1 to DR Backhaul-1 Oracle DB RAC - 1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-47	10.177.200.224	any	198.18.4.85	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between DR Backhaul-1 to PR Backhaul-1 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-3	198.18.4.86	any	10.177.200.225	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between PR Backhaul-2 to DR Backhaul-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-4	10.177.200.225	any	198.18.4.86	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between DR Backhaul-2 to PR Backhaul-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-5	10.57.6.29	any	10.177.198.219	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between PR Node-1 to DR Node-1 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-6	10.177.198.219	any	10.57.6.29	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between DR Node-1 to PR Node-1 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-7	10.57.6.30	any	10.177.198.220	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between PR Node-2 to DR Node-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-8	10.177.198.220	any	10.57.6.30	any		Allow
-					tcp/1624	
-					tcp/1625	
-					tcp/1626	
-					tcp/1526	
-					tcp/1630	
-	source port:	(no value)				
-	Comments:	Communication between DR Node-2 to PR Node-2 Oracle DB RAC,1522-Net listener, 1624 - DB Listener, 1625 - SCAN IP, 1626-Oracle Health, 1526_SFTP , tcp/1630 - Oracle Connection Manager				
-						
-9	198.18.4.85	any	10.177.200.224	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between PR Backhaul-1 to DR Backhaul-1				
-						
-						
-10	10.177.200.224	any	198.18.4.85	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between DR Backhaul-1 to PR Backhaul-1				
-						
-11	198.18.4.86	any	10.177.200.225	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between PR Backhaul-2 to DR Backhaul-2				
-						
-12	10.177.200.225	any	198.18.4.86	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between DR Backhaul-2 to PR Backhaul-2				
-						
-13	10.57.6.29	any	10.177.198.219	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between PR Node-1 to DR Node-1				
-						
-14	10.177.198.219	any	10.57.6.29	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between DR Node-1 to PR Node-1				
-						
-15	10.57.6.30	any	10.177.198.220	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between PR Node-2 to DR Node-2				
-						
-16	10.177.198.220	any	10.57.6.30	any	icmp/*	Allow
-	source port:	(no value)				
-	Comments:	Communication between DR Node-2 to PR Node-2 Oracle				
+	Comments:	Access between RCLTS 2.0  PR/DR Cluster to Oracle RAC. tcp/1522 - Oracle Net Listener, tcp/1624 - Oracle DB Listener, tcp/1625 - Oracle DB SCAN Listener. (Required for running Oracle DB in cluster). Connection flows through SCAN IPS(10.177.198.223,10.177.198.224,10.177.198.225), then through VIP (10.177.198.221,10.177.198.222) and then to NODE IP (10.177.198.219,10.177.198.220) through above mentioned ports				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
