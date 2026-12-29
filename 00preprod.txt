@@ -1,4 +1,8 @@
- nohup ./grafana --config=/data/grafana-13.4.1/conf/grafana.ini > /data/grafana-13.4.1/grafana-server.log &
+
+nohup ./grafana server --config=/data/grafana-13.4.1/conf/grafana.ini --homepath=/data/grafana-13.4.1 > /data/grafana-13.4.1/grafana-server.log 2>&1 &
+
+
+nohup ./grafana --config=/data/grafana-13.4.1/conf/grafana.ini > /data/grafana-13.4.1/grafana-server.log &
 [1] 420855
 [nodeusr@tss-idea-fxs-app3-pr bin]$ nohup: ignoring input and redirecting stderr to stdout
 
