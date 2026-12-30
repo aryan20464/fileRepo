@@ -1,35 +1,182 @@
+Source	User	Destination	Application	Service	Action	
+1	10.30.129.113	any	10.57.21.72	any	9343	Allow
+	10.30.129.107		10.57.21.73		9543	
+	10.30.129.22				9119	
+	10.30.129.30					
+	10.30.129.32					
+	10.30.129.114					
+	10.30.129.21					
+	10.30.129.36					
+	source port:	(no value)				
+	Comments:	To access Dashboard and to monitor Ser-vice Registry				
+						
+						
+2	10.30.129.113	any	10.57.21.72	any	49200	Allow
+	10.30.129.107		10.57.21.73			
+	10.30.129.22		10.57.41.59			
+	10.30.129.30		10.57.41.60			
+	10.30.129.32		10.57.41.61			
+						
+	source port:	(no value)				
+	Comments:	To access PAM and Actuator Endpoints				
+						
+						
+3	10.30.129.113	any	10.57.21.72	any	8112	Allow
+	10.30.129.107		10.57.21.73		8114	
+	10.30.129.22		10.57.41.59		8116	
+	10.30.129.30		10.57.41.60			
+	10.30.129.32		10.57.41.61			
+	10.30.129.114					
+	10.30.129.21					
+	10.30.129.36					
+						
+						
+						
+						
+						
+						
+	source port:	(no value)				
+	Comments:	To access Actuator Endpoints				
+						
+						
+4	10.30.129.113	any	10.57.41.61	any	9111-9115	Allow
+	10.30.129.107				8115	
+	10.30.129.22					
+	10.30.129.30					
+	10.30.129.32					
+	10.30.129.114					
+	10.30.129.21					
+	10.30.129.36					
+	source port:	(no value)				
+	Comments:	To monitor APM-Tools and OAuth2 Server				
+						
+						
+5	10.57.21.72	any	10.57.21.73	any	9119	Allow
+					9343	
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+						
+	source port:	(no value)				
+	Comments:	To access peer Service Registry, Dash-board UI Server				
+						
+						
+6	10.57.21.73	any	10.57.21.72	any	9119	Allow
+					9343	
+						
+	source port:	(no value)				
+	Comments:	To access peer Service Registry, Dashboard UI Server				
+						
+						
+7	10.57.21.72	any	10.57.41.59	any	8111	Allow
+	10.57.21.73		10.57.41.60		8113	
+			10.57.41.61		8115	
+						
+						
+	source port:	(no value)				
+	Comments:	To access Functional Apps				
+						
+						
+8	10.57.41.59	any	10.57.21.72	any	9119	Allow
+	10.57.41.60		10.57.21.73			
+	10.57.41.61					
+						
+	source port:	(no value)				
+	Comments:	To access Service Registry				
+						
+						
+9	"10.57.21.72
+10.57.21.73
+10.57.41.59
+10.57.41.60
+10.57.41.61"	any	10.57.41.61	any	9112-9114	Allow
+	source port:	(no value)				
+	Comments:	To access APM servers and Log Monitoring				
+						
+						
+10	10.57.41.61	any	"10.57.21.72
+10.57.21.73
+10.57.41.59
+10.57.41.60
+10.57.41.61"	any	"8112
+8114
+8116"	Allow
+	source port:	(no value)				
+	Comments:	To access Actuator of Clients by SBA and Prometheus				
+						
+						
+11	"10.57.41.59
+10.57.41.60
+10.57.41.61"	any	" 10.191.171.90
+10.176.1.90"	any	443	Allow
+						
+	source port:	(no value)				
+	Comments:	To access EIS from App Server				
+						
+						
+12	"10.57.41.59
+10.57.41.60
+10.57.41.61 "	any	"10.190.192.32
+10.190.192.33
+10.190.192.34
+10.190.192.35
 
-nohup ./grafana server --config=/data/grafana-13.4.1/conf/grafana.ini --homepath=/data/grafana-13.4.1 > /data/grafana-13.4.1/grafana-server.log 2>&1 &
-
-
-nohup ./grafana --config=/data/grafana-13.4.1/conf/grafana.ini > /data/grafana-13.4.1/grafana-server.log &
-[1] 420855
-[nodeusr@tss-idea-fxs-app3-pr bin]$ nohup: ignoring input and redirecting stderr to stdout
-
-[1]+  Exit 1                  nohup ./grafana --config=/data/grafana-13.4.1/conf/grafana.ini > /data/grafana-13.4.1/grafana-server.log
-[nodeusr@tss-idea-fxs-app3-pr bin]$ cat /data/grafana-13.4.1/grafana-server.log
-Incorrect Usage: flag provided but not defined: -config
-
-NAME:
-   grafana - Grafana server and command line interface
-
-USAGE:
-   grafana [global options] command [command options]
-
-VERSION:
-   13.4.1
-
-AUTHOR:
-   Grafana Project <hello@grafana.com>
-
-COMMANDS:
-   cli        run the grafana cli
-   server     run the grafana server
-   apiserver  run a standalone api service (experimental)
-   help, h    Shows a list of commands or help for one command
-
-GLOBAL OPTIONS:
-   --help, -h     show help
-   --version, -v  print the version
-Error: ✗ flag provided but not defined: -config
-[nodeusr@tss-idea-fxs-app3-pr bin]$
+10.177.228.46
+10.177.228.47
+10.177.228.48
+    10.177.228.49"	any	"636
+3269"	Allow
+						
+	source port:	(no value)				
+	Comments:	To access AD LDAP				
+						
+						
+13	"10.57.21.72
+10.57.21.73
+10.57.41.59
+10.57.41.60
+10.57.41.61"	any	"10.191.21.144
+10.176.245.208
+10.191.21.143
+10.176.245.209"	any	"587
+443"	Allow
+						
+	source port:	(no value)				
+	Comments:	To access EBMS SMTP & API				
+						
+						
+14	"10.57.21.72
+10.57.21.73
+10.57.41.59
+10.57.41.60
+10.57.41.61"	any	"10.191.189.166
+10.191.189.167
+10.191.149.114
+10.191.149.115
+ 
+10.176.149.42
+10.176.149.43
+10.177.94.197
+10.177.94.198"	any	"9443 
+9445"	Allow
+						
+						
+	source port:	(no value)				
+	Comments:	To access SMS Seva Prod API				
+						
+						
+15	"10.57.41.59
+10.57.41.60
+10.57.41.61"	any	10.191.147.84	any	2202	Allow
+						
+						
+	source port:	(no value)				
+	Comments:	To access IT-SP(Gov) SFTP Server				
