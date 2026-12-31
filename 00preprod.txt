@@ -1,102 +1,69 @@
-@echo on
-setlocal EnableDelayedExpansion
+gitmirror.bat
 
-if "%GITLAB_URL%"=="" (
-  echo ERROR: Set GITLAB_URL first.
-  exit /b 1
-)
-if "%GITLAB_TOKEN%"=="" (
-  echo ERROR: Set GITLAB_TOKEN first.
-  exit /b 1
+D:\chakri\gitlab-upgrade\rforex>setlocal EnableDelayedExpansion
+
+D:\chakri\gitlab-upgrade\rforex>if "https://one.com:10000" == "" (
+echo ERROR: Set GITLAB_URL first.
+ exit /b 1
 )
 
-set "CSV_FILE=mirrors_creds.csv"
-set "DRY_RUN=1"
-if /I "%~1"=="--apply" set "DRY_RUN=0"
-
-if not exist "%CSV_FILE%" (
-  echo ERROR: Missing %CSV_FILE%
-  exit /b 1
+D:\chakri\gitlab-upgrade\rforex>if "glpat-token" == "" (
+echo ERROR: Set GITLAB_TOKEN first.
+ exit /b 1
 )
 
-for /f "usebackq tokens=1,2,3 delims=," %%A in ("%CSV_FILE%") do call :process_row "%%A" "%%B" "%%C"
-goto :eof
+D:\chakri\gitlab-upgrade\rforex>set "CSV_FILE=mirrors_creds.csv"
 
-:process_row
-set "PROJ=%~1"
-set "MUSER=%~2"
-set "MPASS=%~3"
+D:\chakri\gitlab-upgrade\rforex>set "DRY_RUN=1"
 
-if /I "%PROJ%"=="project_id_or_path" goto :eof
-if "%PROJ%"=="" goto :eof
+D:\chakri\gitlab-upgrade\rforex>if /I "" == "--apply" set "DRY_RUN=0"
 
-echo.
-echo === Project: %PROJ% ===
-
-set "TMP_JSON=%TEMP%\gitlab_mirrors_%RANDOM%.json"
-curl.exe -sS --fail -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" "%GITLAB_URL%/api/v4/projects/%PROJ%/remote_mirrors" > "%TMP_JSON%"
-if errorlevel 1 (
-  echo ERROR: Failed listing mirrors for %PROJ%
-  del /q "%TMP_JSON%" 2>nul
-  goto :eof
+D:\chakri\gitlab-upgrade\rforex>if not exist "mirrors_creds.csv" (
+echo ERROR: Missing mirrors_creds.csv
+ exit /b 1
 )
 
-set "EXISTING_URL="
-for /f "tokens=2 delims=:" %%U in ('findstr /r /c:"\"url\":\"[^\"]*\"" "%TMP_JSON%"') do (
-  if "!EXISTING_URL!"=="" (
-    set "RAW_U=%%U"
-    set "RAW_U=!RAW_U:,=!"
-    set "RAW_U=!RAW_U:"=!"
-    set "EXISTING_URL=!RAW_U!"
-  )
+D:\chakri\gitlab-upgrade\rforex>for /F "usebackq tokens=1,2,3 delims=," %A in ("mirrors_creds.csv") do call :process_row "%A" "%B" "%C"
+
+D:\chakri\gitlab-upgrade\rforex>call :process_row "project_id_or_path" "username" "password"
+
+D:\chakri\gitlab-upgrade\rforex>set "PROJ=project_id_or_path"
+
+D:\chakri\gitlab-upgrade\rforex>set "MUSER=username"
+
+D:\chakri\gitlab-upgrade\rforex>set "MPASS=password"
+
+D:\chakri\gitlab-upgrade\rforex>if /I "project_id_or_path" == "project_id_or_path" goto :eof
+
+D:\chakri\gitlab-upgrade\rforex>call :process_row "156" "username" "glpat-token"
+
+D:\chakri\gitlab-upgrade\rforex>set "PROJ=156"
+
+D:\chakri\gitlab-upgrade\rforex>set "MUSER=username"
+
+D:\chakri\gitlab-upgrade\rforex>set "MPASS=token"
+
+D:\chakri\gitlab-upgrade\rforex>if /I "156" == "project_id_or_path" goto :eof
+
+D:\chakri\gitlab-upgrade\rforex>if "156" == "" goto :eof
+
+D:\chakri\gitlab-upgrade\rforex>echo.
+
+
+D:\chakri\gitlab-upgrade\rforex>echo === Project: 156 ===
+=== Project: 156 ===
+
+D:\chakri\gitlab-upgrade\rforex>set "TMP_JSON=C:\Users\username\AppData\Local\Temp\gitlab_mirrors_23071.json"
+
+D:\chakri\gitlab-upgrade\rforex>curl.exe -sS --fail -H "PRIVATE-TOKEN: glpat-token" "https://one.com:10000/api/v4/projects/156/remote_mirrors"  1>"C:\Users\username\AppData\Local\Temp\gitlab_mirrors_23071.json"
+
+D:\chakri\gitlab-upgrade\rforex>if errorlevel 1 (
+echo ERROR: Failed listing mirrors for 156
+ del /q "C:\Users\username\AppData\Local\Temp\gitlab_mirrors_23071.json"  2>nul
+ goto :eof
 )
 
-if "!EXISTING_URL!"=="" (
-  echo SKIP: No existing mirror URL found for %PROJ%
-  del /q "%TMP_JSON%" 2>nul
-  goto :eof
-)
+D:\chakri\gitlab-upgrade\rforex>set "EXISTING_URL="
+The syntax of the command is incorrect.
 
-set "SCHEME="
-set "AFTER_SCHEME=!EXISTING_URL!"
-if /I "!EXISTING_URL:~0,8!"=="https://" (
-  set "SCHEME=https://"
-  set "AFTER_SCHEME=!EXISTING_URL:~8!"
-) else if /I "!EXISTING_URL:~0,7!"=="http://" (
-  set "SCHEME=http://"
-  set "AFTER_SCHEME=!EXISTING_URL:~7!"
-)
-
-set "CLEAN_HOST_PATH=!AFTER_SCHEME!"
-for /f "tokens=1* delims=@" %%X in ("!AFTER_SCHEME!") do (
-  if not "%%Y"=="" set "CLEAN_HOST_PATH=%%Y"
-)
-
-set "CLEAN_URL=!SCHEME!!CLEAN_HOST_PATH!"
-set "AUTH_URL=!SCHEME!!MUSER!:!MPASS!@!CLEAN_HOST_PATH!"
-
-for /f "tokens=2 delims=:," %%I in ('findstr /r /c:"\"id\":[ ]*[0-9][0-9]*" "%TMP_JSON%"') do (
-  set "MID=%%I"
-  set "MID=!MID: =!"
-  if "%DRY_RUN%"=="1" (
-    echo [DRY-RUN] DELETE mirror id=!MID! on %PROJ%
-  ) else (
-    echo [DELETE] mirror id=!MID! on %PROJ%
-    curl.exe -sS --fail -X DELETE -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" "%GITLAB_URL%/api/v4/projects/%PROJ%/remote_mirrors/!MID!" >nul
-    if errorlevel 1 echo ERROR: Failed deleting mirror !MID! on %PROJ%
-  )
-)
-del /q "%TMP_JSON%" 2>nul
-
-if "%DRY_RUN%"=="1" (
-  echo [DRY-RUN] CREATE mirror on %PROJ% -^> !CLEAN_URL!
-) else (
-  echo [CREATE] mirror on %PROJ% -^> !CLEAN_URL!
-  curl.exe -sS --fail -X POST -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" ^
-    --data-urlencode "url=!AUTH_URL!" ^
-    --data "enabled=true" ^
-    --data "only_protected_branches=false" ^
-    "%GITLAB_URL%/api/v4/projects/%PROJ%/remote_mirrors" >nul
-  if errorlevel 1 echo ERROR: Failed creating mirror on %PROJ%
-)
-goto :eof
+D:\chakri\gitlab-upgrade\rforex>  )
