@@ -1,182 +1,80 @@
-Source	User	Destination	Application	Service	Action	
-1	10.30.129.113	any	10.57.21.72	any	9343	Allow
-	10.30.129.107		10.57.21.73		9543	
-	10.30.129.22				9119	
-	10.30.129.30					
-	10.30.129.32					
-	10.30.129.114					
-	10.30.129.21					
-	10.30.129.36					
-	source port:	(no value)				
-	Comments:	To access Dashboard and to monitor Ser-vice Registry				
-						
-						
-2	10.30.129.113	any	10.57.21.72	any	49200	Allow
-	10.30.129.107		10.57.21.73			
-	10.30.129.22		10.57.41.59			
-	10.30.129.30		10.57.41.60			
-	10.30.129.32		10.57.41.61			
-						
-	source port:	(no value)				
-	Comments:	To access PAM and Actuator Endpoints				
-						
-						
-3	10.30.129.113	any	10.57.21.72	any	8112	Allow
-	10.30.129.107		10.57.21.73		8114	
-	10.30.129.22		10.57.41.59		8116	
-	10.30.129.30		10.57.41.60			
-	10.30.129.32		10.57.41.61			
-	10.30.129.114					
-	10.30.129.21					
-	10.30.129.36					
-						
-						
-						
-						
-						
-						
-	source port:	(no value)				
-	Comments:	To access Actuator Endpoints				
-						
-						
-4	10.30.129.113	any	10.57.41.61	any	9111-9115	Allow
-	10.30.129.107				8115	
-	10.30.129.22					
-	10.30.129.30					
-	10.30.129.32					
-	10.30.129.114					
-	10.30.129.21					
-	10.30.129.36					
-	source port:	(no value)				
-	Comments:	To monitor APM-Tools and OAuth2 Server				
-						
-						
-5	10.57.21.72	any	10.57.21.73	any	9119	Allow
-					9343	
-						
-						
-						
-						
-						
-						
-						
-						
-						
-						
-						
-						
-	source port:	(no value)				
-	Comments:	To access peer Service Registry, Dash-board UI Server				
-						
-						
-6	10.57.21.73	any	10.57.21.72	any	9119	Allow
-					9343	
-						
-	source port:	(no value)				
-	Comments:	To access peer Service Registry, Dashboard UI Server				
-						
-						
-7	10.57.21.72	any	10.57.41.59	any	8111	Allow
-	10.57.21.73		10.57.41.60		8113	
-			10.57.41.61		8115	
-						
-						
-	source port:	(no value)				
-	Comments:	To access Functional Apps				
-						
-						
-8	10.57.41.59	any	10.57.21.72	any	9119	Allow
-	10.57.41.60		10.57.21.73			
-	10.57.41.61					
-						
-	source port:	(no value)				
-	Comments:	To access Service Registry				
-						
-						
-9	"10.57.21.72
-10.57.21.73
-10.57.41.59
-10.57.41.60
-10.57.41.61"	any	10.57.41.61	any	9112-9114	Allow
-	source port:	(no value)				
-	Comments:	To access APM servers and Log Monitoring				
-						
-						
-10	10.57.41.61	any	"10.57.21.72
-10.57.21.73
-10.57.41.59
-10.57.41.60
-10.57.41.61"	any	"8112
-8114
-8116"	Allow
-	source port:	(no value)				
-	Comments:	To access Actuator of Clients by SBA and Prometheus				
-						
-						
-11	"10.57.41.59
-10.57.41.60
-10.57.41.61"	any	" 10.191.171.90
-10.176.1.90"	any	443	Allow
-						
-	source port:	(no value)				
-	Comments:	To access EIS from App Server				
-						
-						
-12	"10.57.41.59
-10.57.41.60
-10.57.41.61 "	any	"10.190.192.32
-10.190.192.33
-10.190.192.34
-10.190.192.35
+@echo off
+setlocal EnableDelayedExpansion
 
-10.177.228.46
-10.177.228.47
-10.177.228.48
-    10.177.228.49"	any	"636
-3269"	Allow
-						
-	source port:	(no value)				
-	Comments:	To access AD LDAP				
-						
-						
-13	"10.57.21.72
-10.57.21.73
-10.57.41.59
-10.57.41.60
-10.57.41.61"	any	"10.191.21.144
-10.176.245.208
-10.191.21.143
-10.176.245.209"	any	"587
-443"	Allow
-						
-	source port:	(no value)				
-	Comments:	To access EBMS SMTP & API				
-						
-						
-14	"10.57.21.72
-10.57.21.73
-10.57.41.59
-10.57.41.60
-10.57.41.61"	any	"10.191.189.166
-10.191.189.167
-10.191.149.114
-10.191.149.115
- 
-10.176.149.42
-10.176.149.43
-10.177.94.197
-10.177.94.198"	any	"9443 
-9445"	Allow
-						
-						
-	source port:	(no value)				
-	Comments:	To access SMS Seva Prod API				
-						
-						
-15	"10.57.41.59
-10.57.41.60
-10.57.41.61"	any	10.191.147.84	any	2202	Allow
-						
-						
-	source port:	(no value)				
-	Comments:	To access IT-SP(Gov) SFTP Server				
+if "%GITLAB_URL%"=="" (
+  echo ERROR: Set GITLAB_URL first, e.g. set GITLAB_URL=https://gitlab.example.com
+  exit /b 1
+)
+if "%GITLAB_TOKEN%"=="" (
+  echo ERROR: Set GITLAB_TOKEN first.
+  exit /b 1
+)
+
+set "CSV_FILE=mirrors.csv"
+set "DRY_RUN=1"
+if /I "%~1"=="--apply" set "DRY_RUN=0"
+
+if not exist "%CSV_FILE%" (
+  echo ERROR: Missing %CSV_FILE%
+  exit /b 1
+)
+
+for /f "usebackq tokens=1,2,3,4 delims=," %%A in ("%CSV_FILE%") do (
+  if /I not "%%A"=="project_id_or_path" (
+    set "PROJ=%%A"
+    set "MURL=%%B"
+    set "MUSER=%%C"
+    set "MPASS=%%D"
+
+    echo.
+    echo === Project: !PROJ! ===
+
+    rem Strip https:// or http:// to inject user:pass@
+    set "SCHEME="
+    set "REST=!MURL!"
+    if /I "!MURL:~0,8!"=="https://" (
+      set "SCHEME=https://"
+      set "REST=!MURL:~8!"
+    ) else if /I "!MURL:~0,7!"=="http://" (
+      set "SCHEME=http://"
+      set "REST=!MURL:~7!"
+    )
+    set "AUTH_URL=!SCHEME!!MUSER!:!MPASS!@!REST!"
+
+    rem List existing remote mirrors and delete each ID (requires jq.exe in PATH)
+    set "TMP_JSON=%TEMP%\gitlab_mirrors_!RANDOM!.json"
+    curl.exe -sS --fail -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" "%GITLAB_URL%/api/v4/projects/!PROJ!/remote_mirrors" > "!TMP_JSON!"
+    if errorlevel 1 (
+      echo ERROR: Failed listing mirrors for !PROJ!
+      del /q "!TMP_JSON!" 2>nul
+      goto :next_proj
+    )
+
+    for /f "usebackq tokens=*" %%I in (`jq.exe -r ".[].id" "!TMP_JSON!"`) do (
+      if "%DRY_RUN%"=="1" (
+        echo [DRY-RUN] DELETE mirror id=%%I on !PROJ!
+      ) else (
+        echo [DELETE] mirror id=%%I on !PROJ!
+        curl.exe -sS --fail -X DELETE -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" "%GITLAB_URL%/api/v4/projects/!PROJ!/remote_mirrors/%%I" >nul
+        if errorlevel 1 echo ERROR: Failed deleting mirror %%I on !PROJ!
+      )
+    )
+    del /q "!TMP_JSON!" 2>nul
+
+    rem Create new push mirror
+    if "%DRY_RUN%"=="1" (
+      echo [DRY-RUN] CREATE mirror on !PROJ! -^> !MURL!
+    ) else (
+      echo [CREATE] mirror on !PROJ! -^> !MURL!
+      curl.exe -sS --fail -X POST -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" ^
+        --data-urlencode "url=!AUTH_URL!" ^
+        --data "enabled=true" ^
+        --data "only_protected_branches=false" ^
+        "%GITLAB_URL%/api/v4/projects/!PROJ!/remote_mirrors" >nul
+      if errorlevel 1 echo ERROR: Failed creating mirror on !PROJ!
+    )
+  )
+  :next_proj
+)
+
+endlocal
