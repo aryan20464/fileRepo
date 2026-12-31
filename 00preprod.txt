@@ -1,3 +1,6 @@
+set GITLAB_URL=https://gitlab.example.com
+set GITLAB_TOKEN=glpat-xxxxxxxxxxxx
+
 @echo off
 setlocal EnableDelayedExpansion
 
