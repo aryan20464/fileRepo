@@ -2,7 +2,6 @@ project_id_or_path,username,password
 group%2Frepo-a,mirror-user,glpat-new-token-a
 123,mirror-user,glpat-new-token-b
 
-
 @echo off
 setlocal EnableDelayedExpansion
 
@@ -41,10 +40,15 @@ for /f "usebackq tokens=1,2,3 delims=," %%A in ("%CSV_FILE%") do (
       goto :next_proj
     )
 
-    rem Capture first existing mirror URL (empty if none exist)
+    rem Extract first "url":"..." value (best when there is 1 mirror per repo)
     set "EXISTING_URL="
-    for /f "usebackq tokens=*" %%U in (`jq.exe -r ".[0].url // empty" "!TMP_JSON!"`) do (
-      set "EXISTING_URL=%%U"
+    for /f "tokens=2 delims=:" %%U in ('findstr /r /c:"\"url\":\"[^\"]*\"" "!TMP_JSON!"') do (
+      if "!EXISTING_URL!"=="" (
+        set "RAW_U=%%U"
+        set "RAW_U=!RAW_U:,=!"
+        set "RAW_U=!RAW_U:"=!"
+        set "EXISTING_URL=!RAW_U!"
+      )
     )
 
     if "!EXISTING_URL!"=="" (
@@ -72,14 +76,16 @@ for /f "usebackq tokens=1,2,3 delims=," %%A in ("%CSV_FILE%") do (
     set "CLEAN_URL=!SCHEME!!CLEAN_HOST_PATH!"
     set "AUTH_URL=!SCHEME!!MUSER!:!MPASS!@!CLEAN_HOST_PATH!"
 
-    rem Delete all existing mirrors on this project
-    for /f "usebackq tokens=*" %%I in (`jq.exe -r ".[].id" "!TMP_JSON!"`) do (
+    rem Delete existing mirror IDs using findstr (works for compact or pretty JSON)
+    for /f "tokens=2 delims=:," %%I in ('findstr /r /c:"\"id\":[ ]*[0-9][0-9]*" "!TMP_JSON!"') do (
+      set "MID=%%I"
+      set "MID=!MID: =!"
       if "%DRY_RUN%"=="1" (
-        echo [DRY-RUN] DELETE mirror id=%%I on !PROJ!
+        echo [DRY-RUN] DELETE mirror id=!MID! on !PROJ!
       ) else (
-        echo [DELETE] mirror id=%%I on !PROJ!
-        curl.exe -sS --fail -X DELETE -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" "%GITLAB_URL%/api/v4/projects/!PROJ!/remote_mirrors/%%I" >nul
-        if errorlevel 1 echo ERROR: Failed deleting mirror %%I on !PROJ!
+        echo [DELETE] mirror id=!MID! on !PROJ!
+        curl.exe -sS --fail -X DELETE -H "PRIVATE-TOKEN: %GITLAB_TOKEN%" "%GITLAB_URL%/api/v4/projects/!PROJ!/remote_mirrors/!MID!" >nul
+        if errorlevel 1 echo ERROR: Failed deleting mirror !MID! on !PROJ!
       )
     )
     del /q "!TMP_JSON!" 2>nul
