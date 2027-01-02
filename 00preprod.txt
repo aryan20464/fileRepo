@@ -1,9 +1,44 @@
-curl.exe -sS -H "PRIVATE-TOKEN: TOKEN" "GITLAB_URL/api/v4/projects/PROJECT_ID/remote_mirrors"
+#!/usr/bin/env bash
+set -euo pipefail
 
-curl.exe -sS -X DELETE -H "PRIVATE-TOKEN: TOKEN" "GITLAB_URL/api/v4/projects/PROJECT_ID/remote_mirrors/MIRROR_ID"
+INTERNAL_GITLAB="https://ideagitcom:10000"
+INTERNAL_TOKEN="glpat-SX"   # internal PAT, scope: api
 
-curl.exe -sS -X POST -H "PRIVATE-TOKEN: TOKEN" ^
-  --data-urlencode "url=https://USERNAME:PASSWORD@gitlab.sbi/it-tss/rforex/backend/outwardRemittance.git" ^
-  --data "enabled=true" ^
-  --data "only_protected_branches=false" ^
-  "GITLAB_URL/api/v4/projects/PROJECT_ID/remote_mirrors"
+ORG_USER="1256"
+ORG_PASS="glpat-R40w"
+
+INPUT_FILE="mirrors.csv"
+
+urlencode() {
+  python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=''))" "$1"
+}
+
+ENC_ORG_USER=$(urlencode "$ORG_USER")
+ENC_ORG_PASS=$(urlencode "$ORG_PASS")
+
+while IFS=, read -r internal_url org_url; do
+  [[ -z "$internal_url" || "$internal_url" == \#* ]] && continue
+  internal_url=$(echo "$internal_url" | xargs)
+  org_url=$(echo "$org_url" | xargs)
+
+  relative_path=$(echo "$internal_url" | sed "s|${INTERNAL_GITLAB}/||" | sed 's|\.git$||')
+  encoded_path=$(echo -n "$relative_path" | jq -sRr @uri)
+
+  org_host_and_path="${org_url#https://}"
+  mirror_url="https://${ENC_ORG_USER}:${ENC_ORG_PASS}@${org_host_and_path}"
+
+  echo "==> Configuring mirror for $relative_path -> $org_url"
+
+  RESP=$(curl --max-time 30 -k --request POST --header "PRIVATE-TOKEN: $INTERNAL_TOKEN" \
+       --form "url=$mirror_url" \
+       --form "enabled=true" \
+       "${INTERNAL_GITLAB}/api/v4/projects/${encoded_path}/remote_mirrors")
+
+  mirror_id=$(echo "$RESP" | jq -r '.id // empty')
+  if [[ -n "$mirror_id" ]]; then
+    echo "   OK — mirror id: $mirror_id"
+  else
+    echo "   RESPONSE: $RESP"
+  fi
+  echo "-----------------------------------"
+done < "$INPUT_FILE"
