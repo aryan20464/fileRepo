@@ -1,35 +1,9 @@
+curl.exe -sS -H "PRIVATE-TOKEN: TOKEN" "GITLAB_URL/api/v4/projects/PROJECT_ID/remote_mirrors"
 
-nohup ./grafana server --config=/data/grafana-13.4.1/conf/grafana.ini --homepath=/data/grafana-13.4.1 > /data/grafana-13.4.1/grafana-server.log 2>&1 &
+curl.exe -sS -X DELETE -H "PRIVATE-TOKEN: TOKEN" "GITLAB_URL/api/v4/projects/PROJECT_ID/remote_mirrors/MIRROR_ID"
 
-
-nohup ./grafana --config=/data/grafana-13.4.1/conf/grafana.ini > /data/grafana-13.4.1/grafana-server.log &
-[1] 420855
-[nodeusr@tss-idea-fxs-app3-pr bin]$ nohup: ignoring input and redirecting stderr to stdout
-
-[1]+  Exit 1                  nohup ./grafana --config=/data/grafana-13.4.1/conf/grafana.ini > /data/grafana-13.4.1/grafana-server.log
-[nodeusr@tss-idea-fxs-app3-pr bin]$ cat /data/grafana-13.4.1/grafana-server.log
-Incorrect Usage: flag provided but not defined: -config
-
-NAME:
-   grafana - Grafana server and command line interface
-
-USAGE:
-   grafana [global options] command [command options]
-
-VERSION:
-   13.4.1
-
-AUTHOR:
-   Grafana Project <hello@grafana.com>
-
-COMMANDS:
-   cli        run the grafana cli
-   server     run the grafana server
-   apiserver  run a standalone api service (experimental)
-   help, h    Shows a list of commands or help for one command
-
-GLOBAL OPTIONS:
-   --help, -h     show help
-   --version, -v  print the version
-Error: ✗ flag provided but not defined: -config
-[nodeusr@tss-idea-fxs-app3-pr bin]$
+curl.exe -sS -X POST -H "PRIVATE-TOKEN: TOKEN" ^
+  --data-urlencode "url=https://USERNAME:PASSWORD@gitlab.sbi/it-tss/rforex/backend/outwardRemittance.git" ^
+  --data "enabled=true" ^
+  --data "only_protected_branches=false" ^
+  "GITLAB_URL/api/v4/projects/PROJECT_ID/remote_mirrors"
